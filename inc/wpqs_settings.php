@@ -42,6 +42,17 @@ To do quick shopping, simply add the required quantity (Qty) for ALL the product
 <strong>Implementation with shortcode:</strong>
 <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br />[WP-QUICKSHOP type="wp-e-commerce"]</pre>
 
+
+<?php if(function_exists('wpqs_wc_cats')){ wpqs_wc_cats(); }else{ ?>
+<div class="wpqs-pro-features">
+<strong>Premium Shortcodes:</strong><br />
+<a href="<?php echo $wpqs_premium_link; ?>" target="_blank" title="Click here to check Premium Shortcode feature">
+<img src="<?php echo plugins_url('images/screenshot-3.png', dirname(__FILE__)); ?>" />
+<img src="<?php echo plugins_url('images/screenshot-4.png', dirname(__FILE__)); ?>" />
+</a>
+</div>
+<?php } ?>
+
 <strong>Instructions for buyers:</strong><br />
 
 <textarea name="wpqs_settings[instructions]"><?php echo $instructions; ?></textarea>

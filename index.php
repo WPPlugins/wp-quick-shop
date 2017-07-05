@@ -16,7 +16,7 @@ Description: WP Quick Shop is a great plugin to order multiple products together
 
 
 
-Version: 1.0.0
+Version: 1.1.0
 
 
 
@@ -45,6 +45,9 @@ License: GPL2
 	$wpqs_pro = file_exists($wpqs_dir.'pro/wpqs_extended.php');
 	$wpqs_premium_link = 'http://shop.androidbubbles.com/product/wp-quick-shop-pro';
 	$wpqs_data = get_plugin_data(__FILE__);
+	if($wpqs_pro){					
+		include($wpqs_dir.'pro/wpqs_extended.php');
+	}	
 	include('inc/functions.php');
         
 	register_activation_hook(__FILE__, 'wpqs_start');
@@ -140,13 +143,11 @@ License: GPL2
 		
 	}else{
 		
-		
-		if($wpqs_pro){					
-			include($wpqs_dir.'pro/wpqs_extended.php');
-		}
+
 		
 		
 	}
 
+	
 
 	

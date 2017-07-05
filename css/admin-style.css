@@ -17,6 +17,8 @@
 		cursor:text;
 		border:2px solid #ff9900;
 		margin:10px 0;
+		white-space: normal;
+		line-height: 40px;
 	}
 	div.wpqs_settings_div textarea{
 		width:56%;
@@ -26,8 +28,19 @@
 	div.wpqs_settings_div .compatibility_list{
 		position:relative;
 		right:0;
+		width:100%;
+		float:left;
+		margin: 0 0 20px 0;
 		
 		
+	}
+	div.wpqs_settings_div .compatibility_list > li{
+		float:left;
+		margin:0 10px 0 0;
+	}
+	div.wpqs_settings_div .compatibility_list > li:first-child{
+		float:none;
+		margin:0;
 	}
 	div.wpqs_settings_div ul{
 		margin:0;
@@ -52,4 +65,11 @@
 	div.wpqs_settings_div li a{
 		display:block;
 
+	}
+	div.wpqs_settings_div .wpqs-pro-features{
+		width:100%;
+		float:left;
+	}
+	div.wpqs_settings_div .wpqs-pro-features img{
+		height:200px;
 	}

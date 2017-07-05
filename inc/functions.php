@@ -22,11 +22,12 @@
 	add_shortcode('WP-QUICKSHOP', 'woo_shop_tablular');
 
 
-	function wpqs_settings($key, $front=false){
+	function wpqs_settings($key, $front=false, $default=''){
 		
 		
 		$settings = get_option('wpqs_settings', array());
-		$ret = '';
+		//pree($settings);
+		$ret = $default;
 		if(array_key_exists($key, $settings)){
 			$ret = $settings[$key];
 		}
@@ -38,6 +39,7 @@
 	function woo_shop_tablular($sc_args){
 		ob_start();
 		$sc_args['type'] = isset($sc_args['type'])?$sc_args['type']:'';
+		$sc_args['cats'] = isset($sc_args['cats'])?$sc_args['cats']:'';
 		
 
 		$wpqs_enabled = wpqs_enabled();
@@ -195,7 +197,14 @@
 		
 				if(isset($_REQUEST['wpqs_settings'])){
 					$wpqs_settings = isset( $_POST['wpqs_settings'] ) ? (array) $_POST['wpqs_settings'] : array();
+					//pree($wpqs_settings);exit;
 					$wpqs_settings = array_map( 'esc_attr', $wpqs_settings );
+					foreach($wpqs_settings as $k=>$v){
+						if($v=='Array'){
+							$wpqs_settings[$k] = array_map( 'esc_attr', $_POST['wpqs_settings'][$k]);
+						}
+					}
+					//pree($wpqs_settings);exit;
 					update_option( 'wpqs_settings', $wpqs_settings );
 		
 				}

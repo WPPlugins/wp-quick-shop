@@ -42,6 +42,20 @@ jQuery(document).ready(function($){
 	});
 	var wpqs_methods = {
 	}
+	$('.wpqs_cats, .wpec_cats').on('change', function(){
+		//console.log($(this).val());
+		if($(this).val()!=null){
+			//console.log($(this).val());
+			console.log($(this).attr('class'));
+			var ids = $(this).val();
+			$('.'+$(this).attr('class')+'_code').html(ids.join());
+		}
+
+	});
+	
+	if($('.wpqs_cats, .wpec_cats').length>0){
+		$('.wpqs_cats, .wpec_cats').trigger('change');
+	}
 	
 	
 });

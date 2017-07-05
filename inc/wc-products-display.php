@@ -1,5 +1,9 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+if(!in_array('woocommerce', $wpqs_enabled)){
+	return false;
+}
+
 if(empty(wpqs_enabled())){
 	echo 'Shopping cart is not ready yet.';
 	return false;
@@ -23,21 +27,13 @@ $args = array(
 	'order'            => 'ASC',
 	'post_type'        => 'product',
 	'post_status'      => 'publish',
-	'suppress_filters' => true,
-	/*'meta_query'	   => array(
-							'relation' => 'OR',
-							array(
-								'key' => '_regular_price',
-								'value' => 0,
-								'compare' => '!='
-								),
-							array(
-								'key'     => '_regular_price',
-								'compare' => 'NOT EXISTS',
-								'value'   => '0',   
-							),
-						)*/
+	'suppress_filters' => true,	
+
 );
+
+
+if(function_exists('wpqs_posts')){ $args = wpqs_posts($args, $sc_args); }
+//pree($args);
 $prdocuts_array = get_posts( $args );
 if(!empty($prdocuts_array)){
 	

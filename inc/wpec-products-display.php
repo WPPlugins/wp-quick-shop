@@ -1,5 +1,10 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+
+if(!in_array('wp-e-commerce', $wpqs_enabled)){
+	return false;
+}
+
 if(empty(wpqs_enabled())){
 	echo 'Shopping cart is not ready yet.';
 	return false;
@@ -29,7 +34,10 @@ $args = array(
 
 $args['post_type'] = 'wpsc-product';
 //wpqs_pree($args);
+if(function_exists('wpec_posts')){ $args = wpec_posts($args, $sc_args); }
+//pree($args);exit;
 $prdocuts_array = get_posts( $args );
+
 //wpqs_pree($prdocuts_array);
 if(!empty($prdocuts_array)){
 	
