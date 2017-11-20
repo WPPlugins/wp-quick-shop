@@ -1,21 +1,12 @@
 ﻿=== WP Quick Shop ===
-
 Contributors: fahadmahmood
-
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
-
 Requires at least: 3.0
-
-
-Tested up to: 4.7
-
-Stable tag: 1.1.0
+Tested up to: 4.9
+Stable tag: 1.1.1
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
-
-
-
 
 == Description ==
 * Author: [Fahad Mahmood](http://www.androidbubbles.com/contact)
@@ -113,18 +104,15 @@ To *upgrade* an existing installation of WP Quick Shop to the most recent releas
 
 
 == License ==
-The WP Quick Shop plugin is copyright © 2013-2016 by Fahad Mahmood. It uses custom code written by Fahad Mahmood or taken from open discussion forum(s) according to the terms of the [GNU General Public License][].
-This program is free software; you can redistribute it and/or modify it under
-
-the terms of the [GNU General Public License][] as published by the Free
-
-Software Foundation; either version 2 of the License, or (at your option) any
-
-later version.
-This program is distributed in the hope that it will be useful, but WITHOUT ANY
-
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-
-PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-  [GNU General Public License]: http://www.gnu.org/licenses/gpl-2.0.html
+This WordPress Plugin is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 of the License, or
+any later version.
+ 
+This free software is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+ 
+You should have received a copy of the GNU General Public License
+along with this software. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
