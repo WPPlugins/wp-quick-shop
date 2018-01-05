@@ -1,0 +1,55 @@
+@charset "utf-8";
+
+/* CSS Document */
+
+	div.wpqs_settings_div {
+		background:url("../images/icon.svg") no-repeat right 45px;
+		background-size:256px 256px;
+		font-family:Arial, Helvetica, sans-serif;
+
+	}
+	div.wpqs_settings_div pre{
+		background-color:#fff;
+		width:60%;
+		font-size:30px;
+		color:#ff9900;
+		padding:30px;
+		cursor:text;
+		border:2px solid #ff9900;
+		margin:10px 0;
+	}
+	div.wpqs_settings_div textarea{
+		width:56%;
+		height:150px;
+		margin:10px 0;
+	}
+	div.wpqs_settings_div .compatibility_list{
+		position:relative;
+		right:0;
+		
+		
+	}
+	div.wpqs_settings_div ul{
+		margin:0;
+	}
+	div.wpqs_settings_div li,
+	div.wpqs_settings_div li a{
+		height: 50px;
+		width: 50px;		
+	}
+	div.wpqs_settings_div li:first-child{
+		width:250px;
+	}
+	div.wpqs_settings_div .wpqs_wc {
+		background: rgba(0, 0, 0, 0) url("../images/wc.png") no-repeat scroll left top / 50px 50px;
+	}
+	div.wpqs_settings_div .wpqs_wpec{
+		background: rgba(0, 0, 0, 0) url("../images/wp-ec.png") no-repeat scroll left top / 50px 50px;
+	}
+	div.wpqs_settings_div .wpqs_wdp{
+		background: rgba(0, 0, 0, 0) url("../images/wdp.png") no-repeat scroll left top / 50px 50px;
+	}
+	div.wpqs_settings_div li a{
+		display:block;
+
+	}
