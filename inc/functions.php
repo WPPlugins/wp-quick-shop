@@ -1,6 +1,21 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+	function sanitize_wpqs_data( $input ) {
 
+		if(is_array($input)){
+		
+			$new_input = array();
+	
+			foreach ( $input as $key => $val ) {
+				$new_input[ $key ] = (is_array($val)?sanitize_wpqs_data($val):sanitize_text_field( $val ));
+			}
+			
+		}else{
+			$new_input = sanitize_text_field($input);
+		}
+		
+		return $new_input;
+	}
 
 	if(!function_exists('wpqs_pre')){
 		function wpqs_pre($data){
@@ -159,7 +174,7 @@
 		
 		$title = 'WP Quick Shop'.($wpqs_pro?' Pro':'');
 		
-		add_options_page($title, $title, 'install_plugins', 'wp_quickshop', 'wp_quickshop');
+		add_options_page($title, $title, 'activate_plugins', 'wp_quickshop', 'wp_quickshop');
 
 
 
@@ -169,7 +184,7 @@
 
 
 
-		if ( !current_user_can( 'install_plugins' ) )  {
+		if ( !current_user_can( 'administrator' ) )  {
 
 
 
@@ -205,7 +220,7 @@
 						}
 					}
 					//pree($wpqs_settings);exit;
-					update_option( 'wpqs_settings', $wpqs_settings );
+					update_option( 'wpqs_settings', sanitize_wpqs_data($wpqs_settings) );
 		
 				}
 			}
