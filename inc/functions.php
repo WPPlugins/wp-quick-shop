@@ -174,7 +174,7 @@
 		
 		$title = 'WP Quick Shop'.($wpqs_pro?' Pro':'');
 		
-		add_options_page($title, $title, 'activate_plugins', 'wp_quickshop', 'wp_quickshop');
+		add_options_page($title, $title, 'install_plugins', 'wp_quickshop', 'wp_quickshop');
 
 
 
@@ -184,7 +184,7 @@
 
 
 
-		if ( !current_user_can( 'administrator' ) )  {
+		if ( !current_user_can( 'install_plugins' ) )  {
 
 
 
