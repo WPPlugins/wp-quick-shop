@@ -259,10 +259,12 @@
 			array('jquery')
 		);	
 		
-		wp_register_style('wpqs-front', plugins_url('css/front-style.css', dirname(__FILE__)));
-			wp_enqueue_style( 'wpqs-front' );
+		
+			
 			
 		if(!is_admin()){			
+			wp_register_style('wpqs-front', plugins_url('css/front-style.css', dirname(__FILE__)));
+			wp_enqueue_style( 'wpqs-front' );
 			wp_register_style('wpqs-mobile', plugins_url('css/mobile.css', dirname(__FILE__)));
 			wp_enqueue_style( 'wpqs-mobile' );
 		}
