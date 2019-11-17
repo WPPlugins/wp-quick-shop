@@ -153,13 +153,13 @@
 	function wpqs_plugin_links($links) { 
 		global $wpqs_premium_link, $wpqs_pro;
 		
-		$settings_link = '<a href="options-general.php?page=wp_quickshop">Settings</a>';
+		$settings_link = '<a href="options-general.php?page=wp_quickshop">'.__('Settings', 'wp-quick').'</a>';
 		
 		if($wpqs_pro){
 			array_unshift($links, $settings_link); 
 		}else{
 			 
-			$wpqs_premium_link = '<a href="'.$wpqs_premium_link.'" title="Go Premium" target=_blank>Go Premium</a>'; 
+			$wpqs_premium_link = '<a href="'.$wpqs_premium_link.'" title="'.__('Go Premium', 'wp-quick').'" target=_blank>'.__('Go Premium', 'wp-quick').'</a>'; 
 			array_unshift($links, $settings_link, $wpqs_premium_link); 
 		
 		}
@@ -188,7 +188,7 @@
 
 
 
-			wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
+			wp_die( __( 'You do not have sufficient permissions to access this page.', 'wp-quick' ) );
 
 
 

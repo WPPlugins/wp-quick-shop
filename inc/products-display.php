@@ -1,7 +1,8 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-if(empty(wpqs_enabled())){
-	echo 'Shopping cart is not ready yet.';
+$wpqse = wpqs_enabled();
+if(empty($wpqse)){
+	echo __('Shopping cart is not ready yet.', 'wp-quick');
 	return false;
 }
 
@@ -53,12 +54,12 @@ if(!empty($prdocuts_array)){
       <table class="qs-table" style="width:100%;">
 	  <thead>
         <tr>
-				<td class="qs-center">Image</td>		  
-          		<td colspan="3" class="qs-title">Title</td>
-				<td class="qs-price">Price</td>
-                <td>Qty</td>
-                <td>Stock</td>
-                <td class="qs-buy">Buy</td>        
+				<td class="qs-center"><?php echo __('Image');?></td>		  
+          		<td colspan="3" class="qs-title"><?php echo __('Title'); ?></td>
+				<td class="qs-price"><?php echo __('Price'); ?></td>
+                <td><?php echo __('Qty'); ?></td>
+                <td><?php echo __('Stock'); ?></td>
+                <td class="qs-buy"><?php echo __('Buy'); ?></td>        
 		</tr>
       </thead>
       	    	    	    
@@ -107,7 +108,7 @@ if(!empty($prdocuts_array)){
 		}
 		//pre($product);
 		$stock = $product->get_stock_quantity();
-		$stock = ($stock>0?$stock:'Available');
+		$stock = ($stock>0?$stock:__('Available'));
 		
 ?>
 <tbody>
@@ -116,7 +117,7 @@ if(!empty($prdocuts_array)){
         <?php if($featured_image) { //pre($featured_image);?>
         <img src="<?php echo $featured_image[0]; ?>" data-id="<?php echo $products->ID; ?>" alt="<?php echo $products->post_title; ?>" />
         <?php } ?></td>
-		    		    <td data-title="Title" class="qs-title" colspan="3">
+		    		    <td data-title="<?php _e('Title'); ?>" class="qs-title" colspan="3">
 			  			  <a href="<?php echo get_the_permalink($products->ID); ?>"><?php echo $products->post_title; ?></a>
 		      			  		    </td>
 		    		    		    <td data-title="Price"><?php echo get_woocommerce_currency_symbol().$price; ?></td>
@@ -124,7 +125,7 @@ if(!empty($prdocuts_array)){
 		    <td data-title="Qty"><input size="2" pid="<?php echo $products->ID; ?>" name="prod[<?php echo $products->ID; ?>]" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>
 		    			<td data-title="Stock" style="text-align:left;"><?php echo $stock; ?></td>
 		    		    <td data-title="Buy" style="text-align:center;">
-			<a rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="button product_type_simple add_to_cart_button ajax_add_to_cart"><span>Buy</span></a>
+			<a rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="button product_type_simple add_to_cart_button ajax_add_to_cart"><span><?php echo __('Buy'); ?></span></a>
 		  
 		    </td>
 		    		              </tr>
@@ -141,7 +142,7 @@ if(!empty($prdocuts_array)){
     <div class="qs-success"></div>
 
         <div class="buttons">
-	  <div style="text-align:right"><input type="submit" id="button-quickshop-cart-<?php echo date('Y'); ?>" class="button add_to_cart_button" value="Add to Cart" /></span></a></div>
+	  <div style="text-align:right"><input type="submit" id="button-quickshop-cart-<?php echo date('Y'); ?>" class="button add_to_cart_button" value="<?php _e('Add to Cart', 'wp-quick'); ?>" /></span></a></div>
 	</div>
 	  </div>
 </div>
