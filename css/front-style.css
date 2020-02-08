@@ -116,3 +116,17 @@
 .woocommerce-checkout #payment {
 	border: 1px solid #ccc;
 }
+
+.wpqs-custom-field-cart{
+	margin-bottom: 1em;
+	width: 100%;
+}
+
+.single-product form.cart .wpqs-custom-field-cart input,
+.single-product form.cart .wpqs-custom-field-cart textarea{
+
+	width: 100%;
+
+}
+
+

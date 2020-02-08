@@ -3,22 +3,23 @@ Contributors: fahadmahmood
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
 Requires at least: 3.0
 Tested up to: 5.3
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
 
 == Description ==
+
+WP Quick Shop is a WooCommerce compatible plugin which enables you to setup a one page shop for items to sell in bulk. You can add notes for each order item with custom field. WP Quick Shop can be implemented with just a shortcode. Create a page and paste shortcode. On Quick Shop page you can set quantity of items and use add to cart feature instantly. Every item is provided with a button to buy that item individually. Custom field will be saved with order details. Select Custom Field tab and enabled it. You can set custom field type like textarea, text and number. Column heading, field placeholder, tooltip and max length of field can be managed as well. Some styles are available for free and you can add your custom styles as well. Bootstrap is a premium feature as it will involve some complications with your theme templates and you might will require support from us later.
+
 * Author: [Fahad Mahmood](http://www.androidbubbles.com/contact)
 
 * Project URI: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 * License: GPL 3. See License below for copyright jots and titles.
 
-Video Tutorial:
-
-[youtube http://www.youtube.com/watch?v=bdmqoTmWOuQ]
-
+Quick Implementation:
+[youtube http://www.youtube.com/watch?v=06YsWy7ijYs]
 
 Important!
 
@@ -74,6 +75,8 @@ Method-B:
 [WP Quick Shop Quick Start]: http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop
 
 == Changelog ==
+= 1.1.6 =
+* Improved version with bootstrap and custom field. [Thanks to GP Themes & Ibulb Work Teams]
 = 1.1.5 =
 * Languages added. [Thanks to Abu Usman]
 = 1.1.2 =
@@ -82,12 +85,35 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.1.6 =
+Improved version with bootstrap and custom field.
 = 1.1.5 =
 Languages added.
 = 1.1.2 =
 Sanitized input and fixed direct file access issues.
 = 1.1.0 =
 Shortcode enhanced.
+
+== Frequently Asked Questions ==
+
+= How to implement WP Quick Shop? =
+Shortcodes are provided under shortcodes tab on settings page.
+
+= How to use custom field in on Quick Shop page? =
+There is a tab "Custom Field" to add field with some settings. You may select type, column heading, placeholder, tooltip and max length of that field.
+
+= Can I change style of Quick Shop page? =
+Yes, you can change style from styling tab. Default, bootstrap or custom styling options are available.
+
+
+== Screenshots ==
+
+1. General Settings > instructions for buyers.
+2. Shortcodes > Implementation with shortcode.
+3. Styling > apply styling to "Quick Shop" page.
+4. Adding custom field to "Quick Shop".
+5. Custom Field Example: Adding notes to item on "Quick Shop" table and adding multiple items to cart.
+6. Custom Field Example: Adding notes to item on single product page.
 
 = Upgrades =
 

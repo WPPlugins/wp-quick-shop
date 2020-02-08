@@ -14,7 +14,7 @@ if(empty($wpqse)){
 global $wpsc_cart;
 $cart_url = '';//$woocommerce->cart->get_cart_url();
 $items = $wpsc_cart->cart_items;
-$shop_page_url = '';//get_permalink( woocommerce_get_page_id( 'shop' ) );
+$shop_page_url = '';//get_permalink( wc_get_page_id( 'shop' ) );
 //wpqs_pree($items);
 $added_items = array();
 if(!empty($items)){
@@ -47,7 +47,6 @@ if(!empty($prdocuts_array)){
 <form action="<?php echo $cart_url; ?>" method="post">
 <?php wp_nonce_field( 'qs_bulk', 'qs_bulk_field' ); ?>
 <div class="qs-box">
-  <div class="box-heading"><?php echo __('Products', 'wp-quick'); ?></div>
   <div class="box-content">
     <div class="box-product qs-content" id="quickshop-<?php echo date('Y'); ?>">
          <div id="no-more-tables">
@@ -55,11 +54,11 @@ if(!empty($prdocuts_array)){
 	  <thead>
         <tr>
 				<td class="qs-center"><?php echo __('Image', 'wp-quick');?></td>		  
-          		<td colspan="3" class="qs-title"><?php echo __('Title', 'wp-quick');?></td>
+          		<td colspan="3" class="qs-title"><?php echo __('Item', 'wp-quick');?></td>
 				<td class="qs-price"><?php echo __('Price', 'wp-quick');?></td>
                 <td><?php echo __('Qty', 'wp-quick');?></td>
                 <td><?php echo __('Stock', 'wp-quick');?></td>
-                <td class="qs-buy"><?php echo __('Buy', 'wp-quick');?></td>        
+                <td class="qs-buy"></td>        
 		</tr>
       </thead>
       	    	    	    

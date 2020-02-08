@@ -1,21 +1,24 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-	function sanitize_wpqs_data( $input ) {
 
-		if(is_array($input)){
-		
-			$new_input = array();
-	
+	function  sanitize_wpqs_data( $input ) {
+		if(is_array($input)){		
+			$new_input = array();	
 			foreach ( $input as $key => $val ) {
 				$new_input[ $key ] = (is_array($val)?sanitize_wpqs_data($val):sanitize_text_field( $val ));
-			}
-			
+			}			
 		}else{
-			$new_input = sanitize_text_field($input);
-		}
-		
+			$new_input = sanitize_text_field($input);			
+			if(stripos($new_input, '@') && is_email($new_input)){
+				$new_input = sanitize_email($new_input);
+			}
+			if(stripos($new_input, 'http') || wp_http_validate_url($new_input)){
+				$new_input = esc_url($new_input);
+			}			
+		}	
 		return $new_input;
-	}
+	}	
+
 
 	if(!function_exists('wpqs_pre')){
 		function wpqs_pre($data){
@@ -32,9 +35,14 @@
 				echo '</pre>';	
 		
 		}	 
-	} 
+	}
+
+	include ('functions-inner.php');
+
+	add_action('wp_loaded', function(){
+		add_shortcode('WP-QUICKSHOP', 'woo_shop_tablular');
+	});
 	
-	add_shortcode('WP-QUICKSHOP', 'woo_shop_tablular');
 
 
 	function wpqs_settings($key, $front=false, $default=''){
@@ -53,29 +61,36 @@
 	}
 	function woo_shop_tablular($sc_args){
 		ob_start();
+
 		$sc_args['type'] = isset($sc_args['type'])?$sc_args['type']:'';
 		$sc_args['cats'] = isset($sc_args['cats'])?$sc_args['cats']:'';
-		
 
-		$wpqs_enabled = wpqs_enabled();
+
+        $wpqs_enabled = wpqs_enabled();
 		if(
 			(
-			($sc_args['type']!='' && $sc_args['type']=='woocommerce') 
-			&& 
-			in_array('woocommerce', $wpqs_enabled))
-			||
-			$sc_args['type']==''
+				(($sc_args['type']!='' && $sc_args['type']=='woocommerce') 
+					&& 
+					in_array('woocommerce', $wpqs_enabled))
+					||
+					$sc_args['type']==''
+				)
+				&&
+				!is_admin()
+					
 			){
 			include('wc-products-display.php');
 		}
 
 		if(
 			(
-			($sc_args['type']!='' && $sc_args['type']=='wp-e-commerce')
+				(($sc_args['type']!='' && $sc_args['type']=='wp-e-commerce')
+				&&
+				in_array('wp-e-commerce', $wpqs_enabled))
+				||
+				$sc_args['type']=='')
 			&&
-			in_array('wp-e-commerce', $wpqs_enabled))
-			||
-			$sc_args['type']=='' 
+				!is_admin()
 			){
 				
 			include('wpec-products-display.php');
@@ -86,7 +101,7 @@
 	}
 	
 	
-	add_action('init', 'wpqs_init');
+	add_action('wp_loaded', 'wpqs_init');
 	
 		
 	function wpqs_woo_in_cart($product_id) {
@@ -94,8 +109,8 @@
 	 
 		foreach($woocommerce->cart->get_cart() as $key => $val ) {
 			$_product = $val['data'];
-	 
-			if($product_id == $_product->id ) {
+	 		//pree($_product->get_id());exit;
+			if($product_id == $_product->get_id() ) {
 				return true;
 			}
 		}
@@ -196,7 +211,7 @@
 
 
 
-		global $wpdb, $wpqs_group; 
+		global $wpdb, $wpqs_group, $wpqs_pro;
 
 		
 		if(!empty($_REQUEST)){
@@ -211,18 +226,30 @@
 		
 		
 				if(isset($_REQUEST['wpqs_settings'])){
-					$wpqs_settings = isset( $_POST['wpqs_settings'] ) ? (array) $_POST['wpqs_settings'] : array();
+
+                    $wpqs_settings_previous = get_option( 'wpqs_settings', array());
+                    $wpqs_settings = isset( $_POST['wpqs_settings'] ) ? (array) $_POST['wpqs_settings'] : array();
 					//pree($wpqs_settings);exit;
-					$wpqs_settings = array_map( 'esc_attr', $wpqs_settings );
 					foreach($wpqs_settings as $k=>$v){
-						if($v=='Array'){
-							$wpqs_settings[$k] = array_map( 'esc_attr', $_POST['wpqs_settings'][$k]);
-						}
-					}
-					//pree($wpqs_settings);exit;
-					update_option( 'wpqs_settings', sanitize_wpqs_data($wpqs_settings) );
-		
-				}
+
+                        $wpqs_settings_previous[$k] = $wpqs_settings[$k];
+                    }
+
+                    update_option( 'wpqs_settings', sanitize_wpqs_data($wpqs_settings_previous) );
+
+                }
+
+				if(isset($_REQUEST['wpqs_styling_settings']) && !$wpqs_pro){
+
+				    $wpqs_styling_settings = $_REQUEST['wpqs_styling_settings'];
+                    update_option('wpqs_styling_settings', sanitize_wpqs_data($wpqs_styling_settings));
+
+                }
+
+				if(isset($_REQUEST['wpqs_custom_field'])){
+				    $wpqs_custom_field = $_REQUEST['wpqs_custom_field'];
+				    update_option('wpqs_custom_field', sanitize_wpqs_data($wpqs_custom_field));
+                }
 			}
 		}
 				
@@ -250,36 +277,44 @@
 	
 	
 	function register_wpqs_scripts() {
-		
-		
-		
+
 		wp_enqueue_script(
 			'wpqs-scripts',
 			plugins_url('js/common.js', dirname(__FILE__)),
 			array('jquery')
-		);	
-		
-		
-			
-			
-		if(!is_admin()){			
-			wp_register_style('wpqs-front', plugins_url('css/front-style.css', dirname(__FILE__)));
-			wp_enqueue_style( 'wpqs-front' );
-			wp_register_style('wpqs-mobile', plugins_url('css/mobile.css', dirname(__FILE__)));
-			wp_enqueue_style( 'wpqs-mobile' );
-		}
-		
-	
+		);
+
+        $wpqs_data = array(
+
+            'this_url' => admin_url( 'options-general.php?page=wp_quickshop' )
+        );
+
+        wp_localize_script( "wpqs-scripts", "wpqs_obj", $wpqs_data );
+
+
 	}
 	
 		
-	function wpqs_admin_style() {		
+	function wpqs_admin_style() {
 
-		
-		
+	    $wpqs_bootstrap_allowed_pages = array(
+	        'wp_quickshop'
+        );
+
+	    if(isset($_GET['page']) && in_array($_GET['page'], $wpqs_bootstrap_allowed_pages)){
+
+
+            wp_enqueue_script('wpqs-popper-scripts', plugins_url('js/popper.min.js', dirname(__FILE__)), array('jquery'));
+            wp_enqueue_script('wpqs-bootstrap-scripts', plugins_url('js/bootstrap.min.js', dirname(__FILE__)), array('jquery'));
+
+            wp_register_style('wpqs-bootstrap-style', plugins_url('css/bootstrap.min.css', dirname(__FILE__)));
+            wp_enqueue_style( 'wpqs-bootstrap-style' );
+
+
+
+        }
+
 		wp_register_style('wpqs-admin', plugins_url('css/admin-style.css', dirname(__FILE__)));
-		
-		
 		wp_enqueue_style( 'wpqs-admin' );
 		
 	}

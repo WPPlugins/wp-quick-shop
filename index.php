@@ -3,7 +3,7 @@
 Plugin Name: WP Quick Shop
 Plugin URI: http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop
 Description: WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
-Version: 1.1.5
+Version: 1.1.6
 Author: Fahad Mahmood 
 Author URI: http://www.androidbubbles.com
 Text Domain: wp-quick
@@ -26,9 +26,10 @@ along with this software. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
 	require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
         
 
-	global $wpqs_premium_link, $wpqs_dir, $wpqs_pro, $wpqs_data;
+	global $wpqs_premium_link, $wpqs_dir, $wpqs_pro, $wpqs_data, $wpqs_url;
 	$disabled_letters = array();
 	$wpqs_dir = plugin_dir_path( __FILE__ );
+	$wpqs_url = plugin_dir_url( __FILE__ );
 	$wpqs_pro = file_exists($wpqs_dir.'pro/wpqs_extended.php');
 	$wpqs_premium_link = 'http://shop.androidbubbles.com/product/wp-quick-shop-pro';
 	$wpqs_data = get_plugin_data(__FILE__);
@@ -47,9 +48,12 @@ along with this software. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
 
 	add_action( 'admin_enqueue_scripts', 'register_wpqs_scripts' );
 	add_action( 'wp_enqueue_scripts', 'register_wpqs_scripts' );
-	
+
+    add_action('admin_enqueue_scripts', 'wpqs_check_shortcode', 99);
+	add_action('wp_enqueue_scripts', 'wpqs_check_shortcode', 99);	
 		
 	if(is_admin()){
+
 		add_action( 'admin_menu', 'wpqs_menu' );	
 		add_action( 'wp_ajax_wpqs_tax_types', 'wpqs_tax_types_callback' );
 		$plugin = plugin_basename(__FILE__); 
