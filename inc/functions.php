@@ -59,10 +59,13 @@
 		}
 		return $ret;
 	}
-	function woo_shop_tablular($sc_args){
+	function woo_shop_tablular($sc_args=array()){
 		ob_start();
+		
+		$sc_args = is_array($sc_args)?$sc_args:array();
+		//pree($sc_args);
 
-		$sc_args['type'] = isset($sc_args['type'])?$sc_args['type']:'';
+		$sc_args['type'] = array_key_exists('type', $sc_args)?$sc_args['type']:'';
 		$sc_args['cats'] = isset($sc_args['cats'])?$sc_args['cats']:'';
 
 
