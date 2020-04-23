@@ -43,7 +43,9 @@ $prdocuts_array = get_posts( $args );
 if(!empty($prdocuts_array)){
 	
 ?>
+<div class="wp-quick-instructions">
 <?php echo wpqs_settings('instructions', true); ?>
+</div>
 <form action="<?php echo $cart_url; ?>" method="post">
 <?php wp_nonce_field( 'qs_bulk', 'qs_bulk_field' ); ?>
 <div class="qs-box">
@@ -56,8 +58,8 @@ if(!empty($prdocuts_array)){
 				<td class="qs-center"><?php echo __('Image', 'wp-quick');?></td>		  
           		<td colspan="3" class="qs-title"><?php echo __('Item', 'wp-quick');?></td>
 				<td class="qs-price"><?php echo __('Price', 'wp-quick');?></td>
-                <td><?php echo __('Qty', 'wp-quick');?></td>
-                <td><?php echo __('Stock', 'wp-quick');?></td>
+                <td class="qs-qty"><?php echo __('Qty', 'wp-quick');?></td>
+                <td class="qs-stock"><?php echo __('Stock', 'wp-quick');?></td>
                 <td class="qs-buy"></td>        
 		</tr>
       </thead>
@@ -102,11 +104,11 @@ if(!empty($prdocuts_array)){
 		    		    <td data-title="<?php echo __('Title', 'wp-quick');?>" class="qs-title" colspan="3">
 			  			  <a href="<?php echo get_the_permalink($products->ID); ?>"><?php echo $products->post_title; ?></a>
 		      			  		    </td>
-		    		    		    <td data-title="<?php echo __('Price', 'wp-quick');?>"><?php echo wpsc_get_currency_symbol().$price; ?></td>
+		    		    		    <td class="qs-price" data-title="<?php echo __('Price', 'wp-quick');?>"><?php echo wpsc_get_currency_symbol().$price; ?></td>
 			
-		    <td data-title="<?php echo __('Qty', 'wp-quick');?>"><input size="2" pid="<?php echo $products->ID; ?>" name="prod[<?php echo $products->ID; ?>]" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>
-		    			<td data-title="<?php echo __('Stock', 'wp-quick');?>" style="text-align:left;"><?php echo $stock; ?></td>
-		    		    <td data-title="<?php echo __('Buy', 'wp-quick');?>" style="text-align:center;">
+		    <td data-title="<?php echo __('Qty', 'wp-quick');?>" class="qs-qty"><input size="2" pid="<?php echo $products->ID; ?>" name="prod[<?php echo $products->ID; ?>]" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>
+		    			<td data-title="<?php echo __('Stock', 'wp-quick');?>" class="qs-stock"><?php echo $stock; ?></td>
+		    		    <td data-title="<?php echo __('Buy', 'wp-quick');?>" class="qs-buy">
                         
 
 			<a id="product_<?php echo $products->ID; ?>_submit_button" rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $sku; ?>" class="button add_to_cart_button wpsc_buy_button"><span><?php _e('Buy', 'wp-quick'); ?></span></a>

@@ -7,7 +7,8 @@
 
         function register_wpqs_bootstrap_style() {
 
-		
+			wp_register_style('wpqs-common-style', plugins_url('css/common.css', dirname(__FILE__)));
+			wp_enqueue_style( 'wpqs-common-style' );		
 			wp_enqueue_script('wpqs-popper-scripts', plugins_url('js/popper.min.js', dirname(__FILE__)), array('jquery'));
 			wp_enqueue_script('wpqs-bootstrap-scripts', plugins_url('js/bootstrap.min.js', dirname(__FILE__)), array('jquery'));
 			wp_register_style('wpqs-bootstrap-style', plugins_url('css/bootstrap.min.css', dirname(__FILE__)));
@@ -22,7 +23,8 @@
 
         function register_wpqs_default_style() {
 
-
+			wp_register_style('wpqs-common', plugins_url('css/common.css', dirname(__FILE__)));
+			wp_enqueue_style( 'wpqs-common' );
 			wp_register_style('wpqs-front', plugins_url('css/front-style.css', dirname(__FILE__)));
 			wp_enqueue_style( 'wpqs-front' );
 			wp_register_style('wpqs-mobile', plugins_url('css/mobile.css', dirname(__FILE__)));
@@ -165,6 +167,34 @@
             if(isset($_SESSION['wpqs_custom_field_values'])){
                 unset($_SESSION['wpqs_custom_field_values']);
             }
+        }
+    }
+
+    add_action('wp_ajax_wpqs_update_options', 'wpqs_update_options');
+
+    if(!function_exists('wpqs_update_options')){
+
+        function wpqs_update_options(){
+
+
+            if (
+                ! isset( $_POST['wpqs_update_options_field'] )
+                || ! wp_verify_nonce( $_POST['wpqs_update_options_field'], 'wpqs_update_options_action' )
+            ) {
+
+                print_r(__('Sorry! Your nonce did not verified.', 'wp-quick'));
+
+            } else {
+
+
+                $wpqs_options = isset($_POST['wpqs_options']) ? sanitize_wpqs_data($_POST['wpqs_options']) : array();
+
+                update_option('wpqs_options', $wpqs_options);
+            }
+
+
+            wp_die();
+
         }
     }
 

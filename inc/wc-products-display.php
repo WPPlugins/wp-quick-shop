@@ -48,22 +48,32 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
     if(!empty($prdocuts_array)){
 
     ?>
+    <div class="wp-quick-instructions">
     <?php echo wpqs_settings('instructions', true); ?>
+    </div>
     <form action="<?php echo $cart_url; ?>" method="post" style="max-width: 100%">
     <?php wp_nonce_field( 'qs_bulk', 'qs_bulk_field' ); ?>
     <div class="qs-box">
 
-      <div class="box-content">
-        <div class="box-product qs-content" id="quickshop-<?php echo date('Y'); ?>">
-             <div id="no-more-tables">
+
+
+        <div class="box-content">
+
+
+          <div class="box-product qs-content" id="quickshop-<?php echo date('Y'); ?>">
+
+            <div id="no-more-tables">
+
+                <?php do_action('wpqs_before_qs_table') ?>
+
           <table class="qs-table table w-100" style="width:100%;">
           <thead class="bg-dark text-white">
             <tr>
                     <td class="qs-center text-center"><?php echo __('Image', 'wp-quick'); ?></td>
                     <td colspan="3" class="qs-title"><?php echo __('Item', 'wp-quick'); ?></td>
                     <td class="qs-price"><?php echo __('Price', 'wp-quick'); ?></td>
-                    <td><?php echo __('Qty', 'wp-quick'); ?></td>
-                    <td><?php echo __('Stock', 'wp-quick'); ?></td>
+                    <td class="qs-qty"><?php echo __('Qty', 'wp-quick'); ?></td>
+                    <td class="qs-stock"><?php echo __('Stock', 'wp-quick'); ?></td>
                     <?php if($is_custom_field && $wpqs_pro) {?>
                          <td><?php echo __($wpqs_custom_field['label'], 'wp-quick'); ?></td>
                     <?php } ?>
@@ -127,27 +137,29 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
 
                         <?php $featured_image = wp_get_attachment_image_src( get_post_thumbnail_id($products->ID)); ?>
                         <?php if($featured_image) { //pre($featured_image);?>
-                        <img class="img-thumbnail w-50 h-50 " src="<?php echo $featured_image[0]; ?>" data-id="<?php echo $products->ID; ?>" alt="<?php echo $products->post_title; ?>" />
+                        <a href="<?php echo get_the_permalink($products->ID); ?>" title="<?php echo $products->post_title; ?>" target="_blank">
+                        <img class="wp-quick-img-thumbnail" src="<?php echo $featured_image[0]; ?>" data-id="<?php echo $products->ID; ?>" alt="<?php echo $products->post_title; ?>" />
+                        </a>
                         <?php } ?>
 
                     </td>
 
-                    <td data-title="Title" class="qs-title small" colspan="3">
-                      <a href="<?php echo get_the_permalink($products->ID); ?>"><?php echo $products->post_title; ?></a>
+                    <td data-title="Title" class="qs-title" colspan="3">
+                      <a href="<?php echo get_the_permalink($products->ID); ?>" title="<?php echo $products->post_title; ?>" target="_blank"><?php echo $products->post_title; ?></a>
                     </td>
 
-                    <td data-title="Price" class="small"><?php echo get_woocommerce_currency_symbol().$price; ?></td>
+                    <td data-title="Price" class="qs-price"><?php echo get_woocommerce_currency_symbol().$price; ?></td>
 
-                    <td data-title="Qty" class="small"><input size="2" pid="<?php echo $products->ID; ?>" name="prod[<?php echo $products->ID; ?>]" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>
+                    <td data-title="Qty" class="qs-qty"><input size="2" pid="<?php echo $products->ID; ?>" name="prod[<?php echo $products->ID; ?>]" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>
 
-                    <td data-title="Stock" style="text-align:left;" class="small"><?php echo $stock; ?></td>
+                    <td data-title="Stock" class="qs-stock"><?php echo $stock; ?></td>
                   <?php if($is_custom_field && $wpqs_pro){ ?>
 
                     <td data-title="<?php echo $wpqs_custom_field['label'] ?>">
 
                         
 
-                         <?php   echo  wpqs_custom_field_html($products->ID)['field']; ?>
+                         <?php echo wpqs_custom_field_html($products->ID)['field']; ?>
 
 
 
@@ -155,7 +167,7 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
 
                    <?php }?>
 
-                    <td data-title="Buy" style="text-align:center;" >
+                    <td data-title="Buy" style="text-align:center;" class="qs-buy">
                         <a rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="button btn btn-sm small btn-primary px-3 pt-0 pb-1 product_type_simple add_to_cart_button ajax_add_to_cart"><span><?php _e('Buy', 'wp-quick'); ?></span></a>
                     </td>
 

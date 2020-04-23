@@ -10,6 +10,7 @@ $tab_index = isset($_GET['t']) ? $_GET['t'] : 0;
 
 $wpqs_custom_field = get_option('wpqs_custom_field', array());
 $wpqs_styling_settings = get_option('wpqs_styling_settings', array());
+$wpqs_options = get_option('wpqs_options', array());
 
 //pree($wpqs_custom_field);exit;
 
@@ -30,6 +31,8 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
 
 <div class="wrap wpqs_settings_div">
         <div class="icon32" id="icon-options-general"><br></div><h2>WP Quick Shop <?php echo '('.$wpqs_data['Version'].($wpqs_pro?') Pro':')'); ?> - <?php echo __('Settings', 'wp-quick'); ?></h2>
+
+
 <?php if(!$wpqs_pro): ?>
 <a title="<?php _e('Click here to download pro version', 'wp-quick'); ?>" style="background-color: #25bcf0;    color: #fff !important;    padding: 2px 30px;    cursor: pointer;    text-decoration: none;    font-weight: bold;    right: 0;    position: absolute;    top: 0;    box-shadow: 1px 1px #ddd;" href="http://shop.androidbubbles.com/download/" target="_blank"><?php _e('Already a Pro Member?', 'wp-quick'); ?></a>
 <?php endif; ?>
@@ -49,6 +52,10 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
 
     </div>
 
+    <div class="wpqs_icon">
+        <img src="<?php echo $wpqs_url.'images/icon.svg' ?>">
+    </div>
+
     <!--General Settings form-->
     <form class="nav-tab-content wpqs-general-settings-form" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 
@@ -64,13 +71,65 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
         }
         ?>
 
-        <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Instructions for buyers', 'wp-quick'); ?>:</span><br />
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-8">
 
-        <textarea name="wpqs_settings[instructions]"><?php echo $instructions; ?></textarea>
+                    <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Instructions for buyers', 'wp-quick'); ?>:</span><br />
+
+                    <textarea name="wpqs_settings[instructions]"><?php echo $instructions; ?></textarea>
 
 
 
-        <p class="submit"><input type="submit" value="<?php _e('Save Changes', 'wp-quick');?>" class="button button-primary" id="submit" name="submit"></p>
+                    <p class="submit"><input type="submit" value="<?php _e('Save Changes', 'wp-quick');?>" class="button button-primary" id="submit" name="submit"></p>
+
+
+                </div>
+
+                <div class="col-md-4 pt-2">
+
+                    <div class="card bg-dark text-white w-100 mt-5 wpqs_options_card">
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="h5 text-center">
+                                    <?php _e('Options', 'wp-quick');?>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <ul class="mt-3">
+
+                                    <!--Copy this li and paste it and change value and other things for auto working-->
+                                    <li>
+                                        <label for="wpqs_options_search">
+                                            <input <?php checked(array_key_exists('search', $wpqs_options)); ?> type="checkbox" name="wpqs_options" value="search" id="wpqs_options_search"  />
+                                            <?php echo __('Search box on products table', 'wp-docs'); ?>
+                                        </label>
+                                    </li>
+
+
+
+                                </ul>
+
+                                <div class="alert alert-secondary fade in alert-dismissible mx-auto" style="width: 90%">
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true" style="font-size:20px">×</span>
+                                    </button>    <strong><?php echo __('Success!', 'wp-docs'); ?></strong> <?php echo __('Options are updated successfully.', 'wp-docs'); ?>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
 
     </form>
 

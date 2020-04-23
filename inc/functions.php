@@ -289,8 +289,9 @@
 
         $wpqs_data = array(
 
-            'this_url' => admin_url( 'options-general.php?page=wp_quickshop' )
-        );
+            'this_url' => admin_url( 'options-general.php?page=wp_quickshop' ),
+            'nonce' => wp_create_nonce('wpqs_update_options_action'),
+         );
 
         wp_localize_script( "wpqs-scripts", "wpqs_obj", $wpqs_data );
 

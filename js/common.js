@@ -161,5 +161,54 @@ jQuery(document).ready(function($){
 	});
 
 
+	$('.wpqs_options_card [name="wpqs_options"]').on('change', function(){
+
+		var all_checkboxes = $('.wpqs_options_card [name="wpqs_options"]');
+
+		var wpqs_options = {};
+
+		$.each(all_checkboxes, function () {
+
+			if($(this).prop('checked')){
+
+				wpqs_options[$(this).val()] = 1;
+
+			}
+
+		});
+
+
+
+		var data = {
+
+			action: 'wpqs_update_options',
+			'wpqs_update_options_field': wpqs_obj.nonce,
+			'wpqs_options': wpqs_options
+
+		}
+
+		$.post(ajaxurl, data, function(response, code){
+
+
+			if(code == 'success'){
+
+
+				$('.wpqs_options_card .alert').removeClass('fade');
+
+				setTimeout(function(){
+
+					$('.wpqs_options_card .alert').addClass('fade');
+
+
+				}, 5000)
+
+			}
+
+		});
+
+	});
+
+
+
 
 });

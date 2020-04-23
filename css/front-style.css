@@ -7,33 +7,28 @@
 	display: none;
 }	
 
-.qs-content img {
-	width: 30px;
-}		
+
 .qs-content table thead tr{
 	background-color:#eeeeee !important;
 }
 .qs-content table tbody tr{ 
 	background-color:#f7f7f7 !important;
 }
-.qs-box a.button, 
-.qs-box input.button {
-	
-	border-radius: 7px;
-	box-shadow: 0 2px 2px #dddddd;
-	color: #ffffff;
+.qs-box a.button, .qs-box input.button {
+	border-radius: 6px;
+	box-shadow: 0 2px 2px #dddddd !important;
+	color: #ffffff !important;
 	cursor: pointer;
 	font-family: Arial,Helvetica,sans-serif;
 	font-size: 12px;
 	font-weight: bold;
 	line-height: 12px;
 	margin: 2px;
-	
 	display: inline-block;
-	padding: 6px 12px;
-	text-decoration: none;	
-	min-width: 60px;		
-}		
+	padding: 6px 12px !important;
+	text-decoration: none;
+	min-width: 60px;
+}	
 .qs-content table .qty-box {
 	background-color: #f8f8f8;
 	border: 1px solid #ccc;
@@ -68,13 +63,10 @@
 }
 
 .qs-content table td{
-	padding: 6px 10px;
+	color:#000;
 }
 .qs-content table td{
 	text-align:center;
-}
-.qs-content table tbody td.qs-title{
-	text-align:left;
 }
 
 .qs-content .qs-buy{
@@ -128,5 +120,3 @@
 	width: 100%;
 
 }
-
-

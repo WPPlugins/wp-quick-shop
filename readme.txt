@@ -3,20 +3,18 @@ Contributors: fahadmahmood
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
 Requires at least: 3.0
 Tested up to: 5.4
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
 
 == Description ==
 
-WP Quick Shop is a WooCommerce compatible plugin which enables you to setup a one page shop for items to sell in bulk. You can add notes for each order item with custom field. WP Quick Shop can be implemented with just a shortcode. Create a page and paste shortcode. On Quick Shop page you can set quantity of items and use add to cart feature instantly. Every item is provided with a button to buy that item individually. Custom field will be saved with order details. Select Custom Field tab and enabled it. You can set custom field type like textarea, text and number. Column heading, field placeholder, tooltip and max length of field can be managed as well. Some styles are available for free and you can add your custom styles as well. Bootstrap is a premium feature as it will involve some complications with your theme templates and you might will require support from us later.
-
 * Author: [Fahad Mahmood](http://www.androidbubbles.com/contact)
-
 * Project URI: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
-
 * License: GPL 3. See License below for copyright jots and titles.
+
+WP Quick Shop is a WooCommerce compatible plugin which enables you to setup a one page shop for items to sell in bulk. You can add notes for each order item with custom field. WP Quick Shop can be implemented with just a shortcode. Create a page and paste shortcode. On Quick Shop page you can set quantity of items and use add to cart feature instantly. Every item is provided with a button to buy that item individually. Custom field will be saved with order details. Select Custom Field tab and enabled it. You can set custom field type like textarea, text and number. Column heading, field placeholder, tooltip and max length of field can be managed as well. Some styles are available for free and you can add your custom styles as well. Bootstrap is a premium feature as it will involve some complications with your theme templates and you might will require support from us later.
 
 Quick Implementation:
 [youtube http://www.youtube.com/watch?v=06YsWy7ijYs]
@@ -25,14 +23,12 @@ Important!
 
 Visit my blog and suggest good features which you wana see in this plugin.
 
-[WDWD Blog][Wordpress][]: http://androidbubble.com/blog/category/website-development/php-frameworks/wordpress/
+[Blog][Wordpress][]: <http://androidbubble.com/blog/category/website-development/php-frameworks/wordpress>
 
 
 == Installation ==
 To use WP Quick Shop, you will need:
-* 	an installed and configured copy of [WordPress][]
-
-	(version 3.0 or later).
+* 	an installed and configured copy of [WordPress][] (version 3.0 or later).
 *	FTP, SFTP or shell access to your web host
 
 == Screenshots ==
@@ -72,9 +68,11 @@ Method-B:
 3.	Log in to the WordPress Dashboard and activate the WP Quick Shop plugin.
 4.	Once the plugin is activated, a new **WP Quick Shop** sub-menu will appear in your Wordpress admin -> settings menu.
 
-[WP Quick Shop Quick Start]: http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop
+[Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.1.8 =
+* A few improvements including alphabetic sorting and search box. [Thanks to Team AndroidBubbles & Arjun mp Gupta]
 = 1.1.7 =
 * Another PHP notice fixed.
 = 1.1.6 =
@@ -87,6 +85,8 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.1.8 =
+A few improvements including alphabetic sorting and search box.
 = 1.1.7 =
 Another PHP notice fixed.
 = 1.1.6 =
@@ -123,34 +123,13 @@ Yes, you can change style from styling tab. Default, bootstrap or custom styling
 
 To *upgrade* an existing installation of WP Quick Shop to the most recent release:
 
-1.	Download the WP Quick Shop installation package and extract the files on
+1.	Download the WP Quick Shop installation package and extract the files on your computer. 
+2.	Upload the new PHP files to `wp-content/plugins/wp-quick-shop`,	overwriting any existing WP Quick Shop files that are there.
+3.	Log in to your WordPress administrative interface immediately in order to see whether there are any further tasks that you need to perform to complete the upgrade.
+4.	Enjoy your newer and hotter installation of WP Quick Shop 
 
-	your computer. 
-2.	Upload the new PHP files to `wp-content/plugins/wp-quick-shop`,
-
-	overwriting any existing WP Quick Shop files that are there.
-
-	
-
-3.	Log in to your WordPress administrative interface immediately in order
-
-	to see whether there are any further tasks that you need to perform
-
-	to complete the upgrade.
-4.	Enjoy your newer and hotter installation of WP Quick Shop
-[WP Quick Shop project homepage]: http://www.androidbubbles.com/extends/wordpress/plugins/
+[WordPress Plugins]: <http://www.androidbubbles.com/extends/wordpress/plugins>
 
 
 == License ==
-This WordPress Plugin is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 2 of the License, or
-any later version.
- 
-This free software is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
- 
-You should have received a copy of the GNU General Public License
-along with this software. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
+This WordPress Plugin is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version. This free software is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with this software. If not, see http://www.gnu.org/licenses/gpl-2.0.html.

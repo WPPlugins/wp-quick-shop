@@ -4,10 +4,10 @@
 
 	div.wpqs_settings_div {
 
-		background:url("../images/icon.svg") no-repeat right 45px;
-		background-size:128px 128px;
+		/*background:url("../images/icon.svg") no-repeat right 45px;*/
+		/*background-size:128px 128px;*/
 		font-family:Arial, Helvetica, sans-serif;
-		background-position: right;
+		/*background-position: right;*/
 
 	}
 	div.wpqs_settings_div pre{
@@ -23,7 +23,7 @@
 		line-height: 40px;
 	}
 	div.wpqs_settings_div textarea{
-		width:56%;
+		width:80%;
 		height:150px;
 		margin:10px 0;
 	}
@@ -185,4 +185,23 @@
 		height:200px;
 		width: 828px;
 		max-width: none;
+	}
+
+	div.wpqs_settings_div .wpqs_options_card{
+
+		min-height: 450px;
+	}
+
+	div.wpqs_settings_div .wpqs_icon{
+
+		position: fixed;
+		right: 10px;
+		bottom: 30px;
+		z-index: -5;
+
+	}
+
+	div.wpqs_settings_div .wpqs_icon img{
+
+		width: 100px;
 	}
