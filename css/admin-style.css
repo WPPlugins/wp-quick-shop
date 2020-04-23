@@ -49,11 +49,10 @@
 	}
 	div.wpqs_settings_div li,
 	div.wpqs_settings_div li a{
-		height: 128px;
-		width: 128px;		
+
 	}
 	div.wpqs_settings_div li:first-child{
-		width:250px;
+		
 		height: auto;
 	}
 	div.wpqs_settings_div .wpqs_wc {
@@ -69,7 +68,7 @@
 		background: rgba(0, 0, 0, 0) url("../images/wphi.png") no-repeat scroll left top / 128px 128px;
 	}
 	div.wpqs_settings_div li a{
-		display:block;
+		
 
 	}
 	div.wpqs_settings_div .wpqs-pro-features{
@@ -204,4 +203,12 @@
 	div.wpqs_settings_div .wpqs_icon img{
 
 		width: 100px;
+	}
+	.qs-premium,
+	.qs-premium:hover{
+		color:#ff9900;
+		font-size:12px;
+	}
+	.qs-premium:hover{
+		text-decoration:underline;
 	}

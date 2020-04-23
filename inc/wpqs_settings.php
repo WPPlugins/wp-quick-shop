@@ -45,15 +45,17 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
 
         <a class="nav-tab nav-tab-active"><?php _e("General Settings", "wp-ims"); ?></a>
         <a class="nav-tab"><?php _e("Shortcodes", "wp-ims"); ?></a>
-        <a class="nav-tab"><?php _e("Custom Field", "wp-ims"); ?></a>
+        <a class="nav-tab float-right"><?php _e("Custom Field", "wp-ims"); ?></a>
         <a class="nav-tab"><?php _e("Styling", "wp-ims"); ?></a>
-        <a class="nav-tab"><?php _e("Compatibility", "wp-ims"); ?></a>
+        <a class="nav-tab" style="display:none"><?php _e("Compatibility", "wp-ims"); ?></a>
 
 
     </div>
 
     <div class="wpqs_icon">
-        <img src="<?php echo $wpqs_url.'images/icon.svg' ?>">
+    	<a href="<?php echo $wpqs_premium_link; ?>" target="_blank" class="qs-premium" title="<?php echo __('Go Premium', 'wp-quick'); ?>'">
+        <img src="<?php echo $wpqs_url.'images/icon.gif' ?>">
+        </a>
     </div>
 
     <!--General Settings form-->
@@ -73,7 +75,7 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
 
         <div class="container-fluid">
             <div class="row">
-                <div class="col-md-8">
+                <div class="col-md-7">
 
                     <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Instructions for buyers', 'wp-quick'); ?>:</span><br />
 
@@ -86,14 +88,14 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
 
                 </div>
 
-                <div class="col-md-4 pt-2">
+                <div class="col-md-5 pt-2">
 
                     <div class="card bg-dark text-white w-100 mt-5 wpqs_options_card">
 
                         <div class="row">
                             <div class="col-12">
                                 <div class="h5 text-center">
-                                    <?php _e('Options', 'wp-quick');?>
+                                    <?php _e('Optional', 'wp-quick');?>
                                 </div>
                             </div>
                         </div>
@@ -106,7 +108,7 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
                                     <li>
                                         <label for="wpqs_options_search">
                                             <input <?php checked(array_key_exists('search', $wpqs_options)); ?> type="checkbox" name="wpqs_options" value="search" id="wpqs_options_search"  />
-                                            <?php echo __('Search box on products table', 'wp-docs'); ?>
+                                            <?php echo __('Search box on products table', 'wp-docs'); ?> (<?php echo $wpqs_pro?__('Optional', 'wp-quick'):'<a href="'.$wpqs_premium_link.'" target="_blank" class="qs-premium" title="'.__('Go Premium', 'wp-quick').'">'.__('Premium', 'wp-quick').'</a>'; ?>)
                                         </label>
                                     </li>
 
@@ -114,7 +116,7 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
 
                                 </ul>
 
-                                <div class="alert alert-secondary fade in alert-dismissible mx-auto" style="width: 90%">
+                                <div class="alert alert-secondary fade in alert-dismissible mx-auto" style="width: 100%">
                                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                                         <span aria-hidden="true" style="font-size:20px">×</span>
                                     </button>    <strong><?php echo __('Success!', 'wp-docs'); ?></strong> <?php echo __('Options are updated successfully.', 'wp-docs'); ?>
@@ -147,7 +149,7 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
 
         <?php if(function_exists('wpqs_wc_cats')){ wpqs_wc_cats(); }else{ ?>
             <div class="wpqs-pro-features">
-                <span class="h6 mt-4 mb-2 d-inline-block><?php echo __('Premium Shortcodes', 'wp-quick'); ?>:</span><br />
+                <span class="h6 mt-4 mb-2 d-inline-block"><?php echo __('Premium Shortcodes', 'wp-quick'); ?>:</span><br />
                 <a href="<?php echo $wpqs_premium_link; ?>" target="_blank" title="<?php _e('Click here to check Premium Shortcode feature', 'wp-quick'); ?>">
                 <img src="<?php echo plugins_url('images/screenshot-3.png', dirname(__FILE__)); ?>" />
                 <img src="<?php echo plugins_url('images/screenshot-4.png', dirname(__FILE__)); ?>" />
