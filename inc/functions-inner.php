@@ -6,14 +6,13 @@
     if(!function_exists('register_wpqs_bootstrap_style')){
 
         function register_wpqs_bootstrap_style() {
-
-			wp_register_style('wpqs-common-style', plugins_url('css/common.css', dirname(__FILE__)));
-			wp_enqueue_style( 'wpqs-common-style' );		
+		
+			wp_enqueue_style( 'wpqs-common-style', plugins_url('css/common.css', dirname(__FILE__)), array(), true);
+			
 			wp_enqueue_script('wpqs-popper-scripts', plugins_url('js/popper.min.js', dirname(__FILE__)), array('jquery'));
 			wp_enqueue_script('wpqs-bootstrap-scripts', plugins_url('js/bootstrap.min.js', dirname(__FILE__)), array('jquery'));
-			wp_register_style('wpqs-bootstrap-style', plugins_url('css/bootstrap.min.css', dirname(__FILE__)));
-			wp_enqueue_style( 'wpqs-bootstrap-style' );
-		
+			
+			wp_enqueue_style( 'wpqs-bootstrap-style', plugins_url('css/bootstrap.min.css', dirname(__FILE__)), array(), true);
 		
 		}
 
@@ -22,15 +21,13 @@
     if(!function_exists('register_wpqs_default_style')){
 
         function register_wpqs_default_style() {
+			
+			
+			wp_enqueue_style( 'wpqs-common-style', plugins_url('css/common.css', dirname(__FILE__)), array(), true);
+			wp_enqueue_style( 'wpqs-front-style', plugins_url('css/front-style.css', dirname(__FILE__)), array(), true);
+			wp_enqueue_style( 'wpqs-mobile-style', plugins_url('css/mobile.css', dirname(__FILE__)), array(), true);
 
-			wp_register_style('wpqs-common', plugins_url('css/common.css', dirname(__FILE__)));
-			wp_enqueue_style( 'wpqs-common' );
-			wp_register_style('wpqs-front', plugins_url('css/front-style.css', dirname(__FILE__)));
-			wp_enqueue_style( 'wpqs-front' );
-			wp_register_style('wpqs-mobile', plugins_url('css/mobile.css', dirname(__FILE__)));
-			wp_enqueue_style( 'wpqs-mobile' );
-
-}
+		}
 
     }
 

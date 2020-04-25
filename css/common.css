@@ -61,3 +61,19 @@
 	width:98%;
 	text-align:left;
 }
+.wpqs-custom-field-cart {
+	float: left;
+	width: 100%;
+	padding: 20px 0;
+}
+.single-product form.cart .wpqs-custom-field-cart input {
+	float: left;
+	width: auto;
+	margin: 0 0 0 8px;
+	padding: 6px 4px;
+	position: relative;
+	top: -4px;
+}
+label[for^="_wpqs_custom"] {
+	float: left;
+}
