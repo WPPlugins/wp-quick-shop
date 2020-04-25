@@ -30,6 +30,9 @@
 	width:auto;	
 	box-shadow:none;
 }
+.qs-content table{
+	border: 1px solid #ccc;
+}
 .qs-content table td.qs-title,
 .qs-content table td.qs-price,
 .qs-content table td.qs-qty,

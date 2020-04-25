@@ -21,16 +21,14 @@ $wpqs_custom_field_types = array(
     'number' => 'Number',
 );
 
-$premium_alert = '<div class="alert alert-warning text-right" role="alert">
-                        '.__("PREMIUM FEATURE", "wp-quick").'
-                    </div>';
+$premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role="alert">'.__("PREMIUM FEATURE", "wp-quick").'</div>';
 
 
 
 ?>
 
 <div class="wrap wpqs_settings_div">
-        <div class="icon32" id="icon-options-general"><br></div><h2>WP Quick Shop <?php echo '('.$wpqs_data['Version'].($wpqs_pro?') Pro':')'); ?> - <?php echo __('Settings', 'wp-quick'); ?></h2>
+        <div class="icon32" id="icon-options-general"><br></div><h2><?php echo $wpqs_data['Name'].' ('.$wpqs_data['Version'].($wpqs_pro?') Pro':')'); ?> - <?php echo __('Settings', 'wp-quick'); ?></h2>
 
 
 <?php if(!$wpqs_pro): ?>
@@ -68,8 +66,7 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
 
         <?php if($instructions==''){
 
-        $instructions = __('You can buy multiple products quickly and easily.', 'wp-quick').' '.__('For more detail about the products or services, click on the title link.', 'wp-quick').
-        __('To do quick shopping, simply add the required quantity (Qty) for ALL the product(s) and/or service(s) you wish to buy, then scroll down to the bottom of the relevant section and click Add to Cart.', 'wp-quick').' '.__('Or simply click buy button for individual purchase and follow the tick for view cart link.', 'wp-quick');
+        $instructions = __('You can buy multiple products quickly and easily.', 'wp-quick').' '.__('For more detail about the products or services, click on the title link.', 'wp-quick').' '.__('To do quick shopping, simply add the required quantity (Qty) for ALL the product(s) and/or service(s) you wish to buy, then scroll down to the bottom of the relevant section and click Add to Cart.', 'wp-quick').' '.__('Or simply click buy button for individual purchase and follow the tick for view cart link.', 'wp-quick');
         }
         ?>
 
@@ -108,7 +105,7 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
                                     <li>
                                         <label for="wpqs_options_search">
                                             <input <?php checked(array_key_exists('search', $wpqs_options)); ?> type="checkbox" name="wpqs_options" value="search" id="wpqs_options_search"  />
-                                            <?php echo __('Search box on products table', 'wp-docs'); ?> (<?php echo $wpqs_pro?__('Optional', 'wp-quick'):'<a href="'.$wpqs_premium_link.'" target="_blank" class="qs-premium" title="'.__('Go Premium', 'wp-quick').'">'.__('Premium', 'wp-quick').'</a>'; ?>)
+                                            <?php echo __('Search box on products table', 'wp-docs'); ?> (<?php echo $wpqs_pro?__('Optional', 'wp-quick'):'<a href="'.$wpqs_premium_link.'" target="_blank" class="qs-premium" title="'.__('Go Premium', 'wp-quick').'">'.__('Premium', 'wp-quick').'</a>'; ?>) - <a href="https://www.youtube.com/embed/rRKYoalkyJc" class="qs-link" target="_blank"><?php echo __('Video Tutorial', 'wp-quick'); ?></a>
                                         </label>
                                     </li>
 
@@ -202,7 +199,7 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
             </select>
         </li>
         <li class="wpqs-list-item">
-            <label for="wpqs_custom_field_placeholder"><?php _e('Column Heading', 'wp-quick'); ?>:</label>
+            <label for="wpqs_custom_field_placeholder"><?php _e('Column Heading / Field Label', 'wp-quick'); ?>:</label>
             <input type="text" name="wpqs_custom_field[label]" id="wpqs_custom_field_placeholder" value="<?php echo (isset($wpqs_custom_field['label'])?$wpqs_custom_field['label']:''); ?>"/>
         </li>
         <li class="wpqs-list-item">
@@ -219,6 +216,8 @@ $premium_alert = '<div class="alert alert-warning text-right" role="alert">
         </li>
 
     </ul>
+    
+    <iframe style="float:right;" width="560" height="315" src="https://www.youtube.com/embed/1fBxE9y8yQY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
     <p class="submit"><input type="submit" value="<?php _e('Save Changes', 'wp-quick');?>" class="button button-primary" id="submit" name="submit"></p>
 

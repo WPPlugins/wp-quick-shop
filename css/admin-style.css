@@ -10,6 +10,9 @@
 		/*background-position: right;*/
 
 	}
+	div.wpqs_settings_div p.submit{
+		clear:both;
+	}
 	div.wpqs_settings_div pre{
 		background-color:#fff;
 		width:60%;
@@ -106,6 +109,8 @@
 	div.wpqs_settings_div .wpqs-list{
 
 		padding-top:1rem;
+		float: left;
+		clear: both;		
 
 	}
 
@@ -205,10 +210,13 @@
 		width: 100px;
 	}
 	.qs-premium,
-	.qs-premium:hover{
+	.qs-premium:hover,
+	.qs-link,
+	.qs-link:hover{
 		color:#ff9900;
 		font-size:12px;
 	}
-	.qs-premium:hover{
+	.qs-premium:hover,
+	.qs-link:hover{
 		text-decoration:underline;
 	}
