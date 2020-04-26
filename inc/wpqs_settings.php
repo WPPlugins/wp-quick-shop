@@ -81,6 +81,10 @@ $premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role=
 
 
                     <p class="submit"><input type="submit" value="<?php _e('Save Changes', 'wp-quick');?>" class="button button-primary" id="submit" name="submit"></p>
+                    
+                    <?php if(!$wpqs_pro): ?>
+                    <a class="premium-features" href="<?php echo $wpqs_premium_link; ?>" target="_blank"><img src="<?php echo plugins_url('images/screenshot-7.png', dirname(__FILE__)); ?>" /></a>
+                    <?php endif; ?>
 
 
                 </div>

@@ -220,3 +220,11 @@
 	.qs-link:hover{
 		text-decoration:underline;
 	}
+	.wpqs_settings_div .premium-features {
+		display: block;
+		width: 100%;
+		cursor: pointer;
+	}
+	.wpqs_settings_div .premium-features img{
+		max-width:100%;
+	}

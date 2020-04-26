@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
 Requires at least: 3.0
 Tested up to: 5.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
@@ -16,14 +16,14 @@ WP Quick Shop is a great plugin to order multiple products together without sear
 * Premium Version: <http://demo.ibulb.work/wp-quick-shop>
 * License: GPL 3. See License below for copyright jots and titles.
 
-WP Quick Shop is a WooCommerce compatible plugin which enables you to setup a one page shop for items to sell in bulk. You can add notes for each order item with custom field. WP Quick Shop can be implemented with just a shortcode. Create a page and paste shortcode. On Quick Shop page you can set quantity of items and use add to cart feature instantly. Every item is provided with a button to buy that item individually. Custom field will be saved with order details. Select Custom Field tab and enabled it. You can set custom field type like textarea, text and number. Column heading, field placeholder, tooltip and max length of field can be managed as well. Some styles are available for free and you can add your custom styles as well. Bootstrap is a premium feature as it will involve some complications with your theme templates and you might will require support from us later.
+WP Quick Shop is a WooCommerce compatible plugin which enables you to setup a one-page shop for items to sell in bulk. You can add notes for each order item with custom field. WP Quick Shop can be implemented with just a shortcode. Create a page and paste shortcode. On Quick Shop page you can set quantity of items and use add to cart feature instantly. Every item is provided with a button to buy that item individually. Custom field will be saved with order details. Select Custom Field tab and enabled it. You can set custom field type like textarea, text and number. Column heading, field placeholder, tooltip and max length of field can be managed as well. Some styles are available for free and you can add your custom styles as well. Bootstrap is a premium feature as it will involve some complications with your theme templates and you might will require support from us later.
 
 Quick Implementation:
 [youtube https://youtu.be/Jft94_xHrvU]
 
 Important!
 
-Visit my blog and suggest good features which you wana see in this plugin.
+Visit my blog and suggest good features which you want to see in this plugin.
 
 [Blog][Wordpress][]: <http://androidbubble.com/blog/category/website-development/php-frameworks/wordpress>
 
@@ -34,10 +34,13 @@ To use WP Quick Shop, you will need:
 *	FTP, SFTP or shell access to your web host
 
 == Screenshots ==
-1. WP Quick Shop implementation with shortcode [WP-QUICKSHOP]
-2. WP Quick Shop settings page.
-3. WP Quick Shop > Categories based shortcode feature for WooCommerce.
-4. WP Quick Shop > Categories based shortcode feature for WP eCommerce.
+1. Search Box Feature - (Premium / Optional)
+2. Shortcodes - Overview
+3. Bootstrap - Styling
+4. Custom Field - Customization
+5. Custom Field - Implementation
+6. Custom Field - Product Page
+7. Premium Features
 
 = New Installations =
 
@@ -68,11 +71,13 @@ Method-B:
 
 	that you just created on your web host.
 3.	Log in to the WordPress Dashboard and activate the WP Quick Shop plugin.
-4.	Once the plugin is activated, a new **WP Quick Shop** sub-menu will appear in your Wordpress admin -> settings menu.
+4.	Once the plugin is activated, a new **WP Quick Shop** sub-menu will appear in your WordPress admin -> settings menu.
 
 [Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.2.2 =
+* Premium features list added.
 = 1.2.1 =
 * Demo links added, screenshots updated.
 = 1.2.0 =
@@ -82,7 +87,7 @@ Method-B:
 = 1.1.8 =
 * A few improvements including alphabetic sorting and search box. [Thanks to Team AndroidBubbles & Arjun mp Gupta]
 = 1.1.7 =
-* Another PHP notice fixed.
+* Another PHP notices fixed.
 = 1.1.6 =
 * Improved version with bootstrap and custom field. [Thanks to GP Themes & Ibulb Work Teams]
 = 1.1.5 =
@@ -93,6 +98,8 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.2.2 =
+Premium features list added.
 = 1.2.1 =
 Demo links added, screenshots updated.
 = 1.2.0 =
@@ -138,15 +145,6 @@ You can enable search option to search products from General Settings tab on set
 
 [youtube https://youtu.be/rRKYoalkyJc]
 
-
-== Screenshots ==
-
-1. General Settings > instructions for buyers.
-2. Shortcodes > Implementation with shortcode.
-3. Styling > apply styling to "Quick Shop" page.
-4. Adding custom field to "Quick Shop".
-5. Custom Field Example: Adding notes to item on "Quick Shop" table and adding multiple items to cart.
-6. Custom Field Example: Adding notes to item on single product page.
 
 = Upgrades =
 

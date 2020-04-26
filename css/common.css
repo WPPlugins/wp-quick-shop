@@ -30,7 +30,8 @@
 	width:auto;	
 	box-shadow:none;
 }
-.qs-content table{
+.qs-content table,
+.qs-content table tbody td{
 	border: 1px solid #ccc;
 }
 .qs-content table td.qs-title,
