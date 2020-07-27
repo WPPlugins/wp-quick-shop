@@ -162,6 +162,43 @@
 						}
 					}
 				}
+
+				if(isset($_POST['var']) && !empty($_POST['var'])){
+
+
+
+                    $wpqs_enabled = wpqs_enabled();
+                    $wpqs_variable_array = isset($_POST['var']) ? $_POST['var'] : array();
+
+
+
+
+
+                    if(in_array('woocommerce', $wpqs_enabled)){
+
+                        if(!empty($wpqs_variable_array)){
+
+                            foreach ($wpqs_variable_array as $product_id => $single_variable){
+
+
+
+
+                                $variation_id = isset($single_variable['variation_id']) ? $single_variable['variation_id'] : 0;
+                                $quantity = isset($single_variable['quantity']) ? $single_variable['quantity'] : 0;
+                                $variations = isset($single_variable['variations']) ? (array)$single_variable['variations'] : array();
+
+
+
+                                if(!$product_id || $variation_id == 0 || $quantity == 0) continue;
+                                WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variations );
+
+                            }
+
+                        }
+
+                    }
+
+                }
 			   // process form data
 			   //pree($_POST);exit;
 			}			
@@ -287,10 +324,15 @@
 			array('jquery')
 		);
 
+        wp_enqueue_script( 'underscore' );
+
         $wpqs_data = array(
 
             'this_url' => admin_url( 'options-general.php?page=wp_quickshop' ),
             'nonce' => wp_create_nonce('wpqs_update_options_action'),
+            'ajax_url' => admin_url( 'admin-ajax.php' ),
+            'cart_url' => wc_get_cart_url(),
+            'qs_ajax_nonce' => wp_create_nonce('qs_ajax_nonce_action'),
          );
 
         wp_localize_script( "wpqs-scripts", "wpqs_obj", $wpqs_data );
@@ -338,4 +380,54 @@
 
 		return $status;
 	}
-	
+
+    add_action('init', function(){
+
+        if(!empty($_POST)){
+//            pree($_POST);exit;
+        }
+    });
+
+
+	add_action('wp_ajax_nopriv_wpqs_add_variation_to_cart', 'wpqs_add_variation_to_cart');
+	add_action('wp_ajax_wpqs_add_variation_to_cart', 'wpqs_add_variation_to_cart');
+
+    function wpqs_add_variation_to_cart() {
+//
+
+        if(!empty($_POST)){
+            if (
+                ! isset( $_POST['qs_ajax_nonce_field'] )
+                || ! wp_verify_nonce( $_POST['qs_ajax_nonce_field'], 'qs_ajax_nonce_action' )
+            ) {
+
+                echo 'false';
+
+            } else {
+
+
+                $product_id      = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+                $quantity          = empty( $_POST['quantity'] ) ? 1 : wc_stock_amount( $_POST['quantity'] );
+                $variation_id      = isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : 0;
+                $variations         = ! empty( $_POST['variation'] ) ? (array) $_POST['variation'] : array();
+
+                if(!$product_id || $variation_id == 0 || $quantity == 0){ echo "false"; wp_die();}
+
+
+                if (WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variations ) ) {
+
+                    echo 'true';
+
+                } else {
+
+                    echo 'false';
+
+                }
+
+            }
+        }
+
+
+
+        die();
+    }

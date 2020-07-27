@@ -4,6 +4,7 @@
 
 
 
+
 $wpqs_custom_field = get_option('wpqs_custom_field', array());
     $is_custom_field = array_key_exists('active', $wpqs_custom_field);
     if(!$is_custom_field || !$wpqs_pro){
@@ -93,7 +94,9 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
 
         foreach($prdocuts_array as $products){
 
-            $product = new WC_Product($products->ID);
+//            $product = new WC_Product($products->ID);
+            $product = new WC_Product_Variable($products->ID);
+
             $price = (float)$product->get_price();
 
             if($price<=0)
@@ -131,7 +134,7 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
             $stock = ($stock>0?$stock:__('Available', 'wp-quick'));
 
     ?>
-              <tr id="product-<?php echo $products->ID; ?>">
+              <tr id="product-<?php echo $products->ID; ?>" class="<?php echo $product->has_child() ? 'qs_var_product': '';?>" data-product="<?php echo $products->ID; ?>">
 
                     <td data-title="Image" class="qs-center text-center">
 
@@ -145,12 +148,25 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
                     </td>
 
                     <td data-title="Title" class="qs-title" colspan="3">
-                      <a href="<?php echo get_the_permalink($products->ID); ?>" title="<?php echo $products->post_title; ?>" target="_blank"><?php echo $products->post_title; ?></a>
+                      
+                      <?php if(!$product->has_child()): ?>
+                      <a href="<?php echo get_the_permalink($products->ID); ?>" title="<?php echo $products->post_title; ?>" target="_blank">
+                      <?php endif; ?>
+					  <?php echo $products->post_title.($product->has_child() ? ' '.__('(Options)', 'wp-quick') : ''); ?>
+                      <?php if(!$product->has_child()): ?>
+                      </a>
+                      <?php endif; ?>
                     </td>
 
                     <td data-title="Price" class="qs-price"><?php echo get_woocommerce_currency_symbol().$price; ?></td>
 
-                    <td data-title="Qty" class="qs-qty"><input size="2" pid="<?php echo $products->ID; ?>" name="prod[<?php echo $products->ID; ?>]" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>
+                    <?php
+
+                        $quantity_name = ($product->has_child() ? "var[{$products->ID}][quantity]" : "prod[{$products->ID}]");
+
+                    ?>
+
+                    <td data-title="Qty" class="qs-qty"><input size="2" pid="<?php echo $products->ID; ?>" name="<?php echo $quantity_name; ?>" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>
 
                     <td data-title="Stock" class="qs-stock"><?php echo $stock; ?></td>
                   <?php if($is_custom_field && $wpqs_pro){ ?>
@@ -168,12 +184,110 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
                    <?php }?>
 
                     <td data-title="Buy" style="text-align:center;" class="qs-buy">
-                        <a rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="button btn btn-sm small btn-primary px-3 pt-0 pb-1 product_type_simple add_to_cart_button ajax_add_to_cart"><span><?php _e('Buy', 'wp-quick'); ?></span></a>
+                        <a  rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="<?php echo ($product->has_child() ? 'disabled' : '') ?> button btn btn-sm small btn-primary px-3 pt-0 pb-1 product_type_simple add_to_cart_button ajax_add_to_cart"><span><?php _e('Buy', 'wp-quick'); ?></span></a>
                     </td>
+
+                  <?php
+
+                      if($product->has_child()){
+
+                          echo '<input type="hidden" name="var['.$products->ID.'][variation_id]" class="variation_id" value="0">';
+                          echo '<input type="hidden" name="var['.$products->ID.'][product_id]" class="product_id" value="'.$products->ID.'">';
+
+
+                      }
+
+                  ?>
 
               </tr>
 
     <?php
+
+            if($product->has_child()){
+
+
+
+                $get_attributes = $product->get_attributes( 'edit' );
+
+
+                $attributes = array();
+
+
+                foreach ( $get_attributes as $attribute ) {
+
+
+                  if ( $attribute->is_taxonomy() ) {
+
+                        $terms = $attribute->get_terms();
+                        if(!empty($terms)){
+                            foreach ($terms as $term){
+
+                                $attributes[$attribute->get_name()][] = $term->slug;
+                            }
+                        }
+
+
+                    }else{
+
+                        $attributes[$attribute->get_name()] = $attribute->get_options();
+                    }
+
+                }
+
+
+
+                $attribute_keys  = array_keys( $attributes );
+                $variations_json = wp_json_encode( $product->get_available_variations() );
+                $variations_attr = function_exists( 'wc_esc_json' ) ? wc_esc_json( $variations_json ) : _wp_specialchars( $variations_json, ENT_QUOTES, 'UTF-8', true );
+
+
+
+                ?>
+
+
+                    <tr id="var-product-<?php echo $products->ID; ?>" data-variation="<?php echo $variations_attr;  ?>" class="var_row_<?php echo $products->ID; ?> qs_var_product" data-product="<?php echo $products->ID; ?>" style="display: none">
+
+                        <td colspan="<?php echo $is_custom_field ? 10 : 9; ?>">
+                            <table class="variations" cellspacing="0">
+                                <tbody>
+                                <?php foreach ( $attributes as $attribute_name => $options ) :
+
+
+                                    ?>
+                                    <tr>
+                                        <td class="label"><label for="<?php echo esc_attr( sanitize_title( $attribute_name ) ); ?>"><?php echo wc_attribute_label( $attribute_name ); // WPCS: XSS ok. ?></label></td>
+                                        <td class="value">
+                                            <?php
+                                            wc_dropdown_variation_attribute_options(
+                                                array(
+                                                    'options'   => $options,
+                                                    'attribute' => $attribute_name,
+                                                    'product'   => $product,
+                                                    'class' => 'qs_variation_select',
+                                                    'name' => "var[{$products->ID}][variations][attribute_".strtolower($attribute_name)."]",
+                                                )
+                                            );
+
+
+//                                            echo end( $attribute_keys ) === $attribute_name ? wp_kses_post( apply_filters( 'woocommerce_reset_variations_link', '<a class="reset_variations" href="#">' . esc_html__( 'Clear', 'woocommerce' ) . '</a>' ) ) : '';
+                                            ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </td>
+
+                    </tr>
+
+
+                <?php
+
+
+
+            }
+
+
         }
     ?>
                 </tbody>
@@ -196,3 +310,5 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
     <?php
     }
     ?>
+
+

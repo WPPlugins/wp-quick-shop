@@ -1,5 +1,8 @@
 // JavaScript Document
 jQuery(document).ready(function($){
+
+	$('.qs-box').parents('pre.wp-block-preformatted:first').replaceWith($('.qs-box').parents('pre.wp-block-preformatted:first').html());
+
 	$('.box-product.qs-content .qty-box').on('blur, change', function(){
 		var obj = $(this);
 		var val = obj.val();
@@ -72,7 +75,7 @@ jQuery(document).ready(function($){
 
 
 			jQuery.post(wpso.ajaxurl, data, function (response) {
-				console.log(response);
+				//console.log(response);
 			});
 		}
 	});
@@ -208,6 +211,195 @@ jQuery(document).ready(function($){
 
 	});
 
+
+	$('.qs_var_product').on('click', function(e){
+
+		var link = $(this).find('td.qs-title a');
+
+		if(link[0] != e.target){
+			var product = $(this).data('product');
+			$('.var_row_'+product).show();
+		}
+
+	});
+	$('.qs_var_product').on('dblclick', function(e){
+
+		var link = $(this).find('td.qs-title a');
+
+		if(link[0] != e.target){
+			var product = $(this).data('product');
+			$('.var_row_'+product).hide();
+		}
+
+	});
+
+	var selection_obj = {};
+
+	$('.qs_variation_select').on('change', function(){
+
+		var this_select = $(this);
+		var selected_row = $(this).parents('tr.qs_var_product:first');
+		var option_in_row = selected_row.find('.qs_variation_select');
+		var variation_data = selected_row.data('variation');
+		var product_id = selected_row.data('product');
+		var parent_product_row = $('tr#product-'+product_id);
+		var selected_option = 0;
+		var add_to_cart =	parent_product_row.find('a.add_to_cart_button');
+		var variation_input = parent_product_row.find('.variation_id');
+		var variation_input_val = variation_input.val();
+		// variation_input.val('');
+		selection_obj = {};
+
+
+
+
+		var all_selected = [];
+
+
+		$.each(option_in_row, function () {
+
+			var this_select = $(this);
+			var selected_val = this_select.val();
+			var name_prop = this_select.prop('name');
+			name_prop = name_prop.replace('var['+product_id+'][variations][', '');
+			name_prop = name_prop.replace(']', '');
+			selection_obj[name_prop] = selected_val;
+
+			if(selected_val == ''){
+
+				all_selected.push(false);
+
+			}else{
+
+				selected_option++;
+
+			}
+
+		});
+
+		var is_all_selected = selected_option == option_in_row.length;
+
+		if(is_all_selected){
+
+			add_to_cart.removeClass('disabled');
+
+		}else{
+
+			if(!add_to_cart.hasClass('disabled')){
+				add_to_cart.addClass('disabled');
+			}
+
+
+
+		}
+
+		if(selected_option == 0){
+			variation_input.val(0);
+		}
+
+		if(is_all_selected){
+
+
+		}
+
+		$.each(variation_data, function(){
+
+			var this_obj = this;
+			var this_variation_id = this_obj.variation_id;
+			var atr_obj = this_obj.attributes;
+			var this_select_name = this_select.prop('name');
+			this_select_name = this_select_name.replace('var['+product_id+'][variations][', '');
+			this_select_name = this_select_name.replace(']', '');
+			// this_select_name = this_select_name.toLowerCase();
+
+			var this_select_value = this_select.val();
+			var atr_obj_val = atr_obj[this_select_name];
+
+			// console.log(this_select_name);
+			// console.log(atr_obj_val);
+			// console.log(this_obj.attributes);
+
+
+
+			if((atr_obj_val=='' && this_select_value!='') || (atr_obj_val!='' && atr_obj_val==this_select_value)){
+
+
+				variation_input.val(this_variation_id);
+
+				return false;
+
+			}
+
+
+		});
+
+
+
+		// console.log("\n");
+
+
+
+	});
+
+	$('.qs_var_product .add_to_cart_button').on('click', function(e){
+		e.preventDefault();
+
+		var parent_row = $(this).parents('.qs_var_product:first');
+		var quantity_box = parent_row.find('.qty-box');
+		var quantity = quantity_box.val();
+		var variation_id = parent_row.find('.variation_id').val();
+		var this_button = $(this);
+		quantity_box.removeClass('error');
+		this_button.addClass('loading');
+		this_button.next('.added_to_cart').remove();
+
+
+		if(quantity <= 0){
+
+			quantity_box.addClass('error');
+			this_button.removeClass('loading');
+			return false;
+		};
+
+		var data = {
+
+			"action": "wpqs_add_variation_to_cart",
+			"product_id": parent_row.data('product'),
+			"variation_id": variation_id,
+			"quantity": quantity,
+			"variation": selection_obj,
+			"qs_ajax_nonce_field" : wpqs_obj.qs_ajax_nonce,
+
+		}
+
+
+
+		var success = '<a href="'+wpqs_obj.cart_url+'" class="added_to_cart wc-forward" title="View cart"></a>';
+
+
+		$.post(wpqs_obj.ajax_url, data, function(response, code){
+
+			this_button.removeClass('loading');
+
+			if(code == 'success' && response == 'true'){
+
+				this_button.after(success);
+
+			}else{
+
+			}
+
+		});
+
+
+
+
+		return false;
+	})
+
+	$('.qs_var_product .add_to_cart_button.disabled').on('click', function(e){
+		e.preventDefault();
+	})
 
 
 

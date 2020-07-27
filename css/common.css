@@ -30,9 +30,13 @@
 	width:auto;	
 	box-shadow:none;
 }
-.qs-content table,
+.qs-content table{
+	border:0;
+
+}
 .qs-content table tbody td{
-	border: 1px solid #ccc;
+	border-bottom:1px solid #ccc;
+	
 }
 .qs-content table td.qs-title,
 .qs-content table td.qs-price,
@@ -46,8 +50,11 @@
 	text-align:center;
 }
 .qs-content table tbody td a,
-.qs-content table tbody td a:visited{
+.qs-content table tbody td a:visited,
+.qs-content table tbody td a:hover{
 	font-size:14px;
+	text-shadow: none;
+	box-shadow: none;	
 }
 .qs-content table td{
 	padding: 6px 10px;
@@ -80,4 +87,28 @@
 }
 label[for^="_wpqs_custom"] {
 	float: left;
+}
+
+
+tr.var_row table{
+	margin: 0;
+}
+
+tr.qs_var_product table td.label{
+	display: table-cell;
+	padding: 16px 0 0 0;
+}
+
+.qs_var_product{
+	cursor: pointer;
+}
+
+.qs_var_product .add_to_cart_button.disabled{
+
+	opacity: 0.5;
+
+}
+
+.qs_var_product input.error{
+	border:2px solid tomato !important;
 }
