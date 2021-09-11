@@ -2,15 +2,16 @@
 Contributors: fahadmahmood
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
 Requires at least: 3.0
-Tested up to: 5.4
-Stable tag: 1.2.3
+Tested up to: 5.8
+Stable tag: 1.2.4
+Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
 
 == Description ==
 
-* Author: [Fahad Mahmood](http://www.androidbubbles.com/contact)
+* Author: [Fahad Mahmood](https://www.androidbubbles.com/contact)
 * Project URI: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 * Free Version: <http://demo.androidbubble.com/wp-quick-shop>
 * Premium Version: <http://demo.ibulb.work/wp-quick-shop>
@@ -76,6 +77,8 @@ Method-B:
 [Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.2.4 =
+* Updated version for WordPress.
 = 1.2.3 =
 * Variable product options added. [Thanks to Santi Sánchez & Team Ibulb Work]
 = 1.2.2 =
@@ -100,6 +103,8 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.2.4 =
+Updated version for WordPress.
 = 1.2.3 =
 Variable product options added.
 = 1.2.2 =
@@ -159,7 +164,7 @@ To *upgrade* an existing installation of WP Quick Shop to the most recent releas
 3.	Log in to your WordPress administrative interface immediately in order to see whether there are any further tasks that you need to perform to complete the upgrade.
 4.	Enjoy your newer and hotter installation of WP Quick Shop 
 
-[WordPress Plugins]: <http://www.androidbubbles.com/extends/wordpress/plugins>
+[WordPress Plugins]: <https://www.androidbubbles.com/extends/wordpress/plugins>
 
 
 == License ==

@@ -32,7 +32,7 @@ $premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role=
 
 
 <?php if(!$wpqs_pro): ?>
-<a title="<?php _e('Click here to download pro version', 'wp-quick'); ?>" style="background-color: #25bcf0;    color: #fff !important;    padding: 2px 30px;    cursor: pointer;    text-decoration: none;    font-weight: bold;    right: 0;    position: absolute;    top: 0;    box-shadow: 1px 1px #ddd;" href="http://shop.androidbubbles.com/download/" target="_blank"><?php _e('Already a Pro Member?', 'wp-quick'); ?></a>
+<a title="<?php _e('Click here to download pro version', 'wp-quick'); ?>" style="background-color: #25bcf0;    color: #fff !important;    padding: 2px 30px;    cursor: pointer;    text-decoration: none;    font-weight: bold;    right: 0;    position: absolute;    top: 0;    box-shadow: 1px 1px #ddd;" href="https://shop.androidbubbles.com/download/" target="_blank"><?php _e('Already a Pro Member?', 'wp-quick'); ?></a>
 <?php endif; ?>
 
     <?php
