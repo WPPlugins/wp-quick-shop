@@ -51,7 +51,7 @@ $premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role=
     </div>
 
     <div class="wpqs_icon">
-    	<a href="<?php echo $wpqs_premium_link; ?>" target="_blank" class="qs-premium" title="<?php echo __('Go Premium', 'wp-quick'); ?>'">
+    	<a href="<?php echo esc_url($wpqs_premium_link); ?>" target="_blank" class="qs-premium" title="<?php echo __('Go Premium', 'wp-quick'); ?>'">
         <img src="<?php echo $wpqs_url.'images/icon.gif' ?>">
         </a>
     </div>
@@ -109,7 +109,7 @@ $premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role=
                                     <li>
                                         <label for="wpqs_options_search">
                                             <input <?php checked(array_key_exists('search', $wpqs_options)); ?> type="checkbox" name="wpqs_options" value="search" id="wpqs_options_search"  />
-                                            <?php echo __('Search box on products table', 'wp-docs'); ?> (<?php echo $wpqs_pro?__('Optional', 'wp-quick'):'<a href="'.$wpqs_premium_link.'" target="_blank" class="qs-premium" title="'.__('Go Premium', 'wp-quick').'">'.__('Premium', 'wp-quick').'</a>'; ?>) - <a href="https://www.youtube.com/embed/rRKYoalkyJc" class="qs-link" target="_blank"><?php echo __('Video Tutorial', 'wp-quick'); ?></a>
+                                            <?php echo __('Search box on products table', 'wp-docs'); ?> (<?php echo $wpqs_pro?__('Optional', 'wp-quick'):'<a href="'.esc_url($wpqs_premium_link).'" target="_blank" class="qs-premium" title="'.__('Go Premium', 'wp-quick').'">'.__('Premium', 'wp-quick').'</a>'; ?>) - <a href="https://www.youtube.com/embed/rRKYoalkyJc" class="qs-link" target="_blank"><?php echo __('Video Tutorial', 'wp-quick'); ?></a>
                                         </label>
                                     </li>
 

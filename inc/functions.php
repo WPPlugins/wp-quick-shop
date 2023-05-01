@@ -214,7 +214,7 @@
 			array_unshift($links, $settings_link); 
 		}else{
 			 
-			$wpqs_premium_link = '<a href="'.$wpqs_premium_link.'" title="'.__('Go Premium', 'wp-quick').'" target=_blank>'.__('Go Premium', 'wp-quick').'</a>'; 
+			$wpqs_premium_link = '<a href="'.esc_url($wpqs_premium_link).'" title="'.__('Go Premium', 'wp-quick').'" target=_blank>'.__('Go Premium', 'wp-quick').'</a>'; 
 			array_unshift($links, $settings_link, $wpqs_premium_link); 
 		
 		}

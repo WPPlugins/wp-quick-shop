@@ -2,8 +2,8 @@
 Contributors: fahadmahmood
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
 Requires at least: 3.0
-Tested up to: 5.8
-Stable tag: 1.2.4
+Tested up to: 6.2
+Stable tag: 1.2.5
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -77,6 +77,8 @@ Method-B:
 [Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.2.5 =
+* Updated version for WordPress. [02/05/2023]
 = 1.2.4 =
 * Updated version for WordPress.
 = 1.2.3 =
@@ -103,6 +105,8 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.2.5 =
+Updated version for WordPress.
 = 1.2.4 =
 Updated version for WordPress.
 = 1.2.3 =
