@@ -1,23 +1,24 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-
-	function  sanitize_wpqs_data( $input ) {
-		if(is_array($input)){		
-			$new_input = array();	
-			foreach ( $input as $key => $val ) {
-				$new_input[ $key ] = (is_array($val)?sanitize_wpqs_data($val):sanitize_text_field( $val ));
-			}			
-		}else{
-			$new_input = sanitize_text_field($input);			
-			if(stripos($new_input, '@') && is_email($new_input)){
-				$new_input = sanitize_email($new_input);
-			}
-			if(stripos($new_input, 'http') || wp_http_validate_url($new_input)){
-				$new_input = esc_url($new_input);
-			}			
+	if(!function_exists('sanitize_wpqs_data')){
+		function sanitize_wpqs_data( $input ) {
+			if(is_array($input)){		
+				$new_input = array();	
+				foreach ( $input as $key => $val ) {
+					$new_input[ $key ] = (is_array($val)?sanitize_wpqs_data($val):sanitize_text_field( $val ));
+				}			
+			}else{
+				$new_input = sanitize_text_field($input);			
+				if(stripos($new_input, '@') && is_email($new_input)){
+					$new_input = sanitize_email($new_input);
+				}
+				if(stripos($new_input, 'http') || wp_http_validate_url($new_input)){
+					$new_input = esc_url($new_input);
+				}			
+			}	
+			return $new_input;
 		}	
-		return $new_input;
-	}	
+	}		
 
 
 	if(!function_exists('wpqs_pre')){
@@ -67,6 +68,8 @@
 
 		$sc_args['type'] = array_key_exists('type', $sc_args)?$sc_args['type']:'';
 		$sc_args['cats'] = isset($sc_args['cats'])?$sc_args['cats']:'';
+		
+		$sc_args['acf'] = isset($sc_args['acf'])?$sc_args['acf']:'';
 
 
         $wpqs_enabled = wpqs_enabled();
@@ -82,6 +85,13 @@
 				!is_admin()
 					
 			){
+			
+			$acf_fields = array();
+			
+			if($sc_args['acf']){
+				$acf_fields = explode(',', $sc_args['acf']);	
+			}
+				
 			include('wc-products-display.php');
 		}
 
@@ -360,23 +370,33 @@
 
         }
 
-		wp_register_style('wpqs-admin', plugins_url('css/admin-style.css', dirname(__FILE__)));
+		wp_register_style('wpqs-admin', plugins_url('css/admin-style.css', dirname(__FILE__)), array(), date('Ymdh'));
 		wp_enqueue_style( 'wpqs-admin' );
 		
 	}
 			
 			
 	function wpqs_enabled(){
+		
 		$status = array();
-		if(in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) )){
+		
+		$active_plugins = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
+		
+		if(in_array( 'woocommerce/woocommerce.php',  $active_plugins)){
 			$status[] = 'woocommerce';
 		}
-		if(in_array( 'wp-e-commerce/wp-shopping-cart.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) )){
+		if(in_array( 'wp-e-commerce/wp-shopping-cart.php', $active_plugins )){
 			$status[] = 'wp-e-commerce';
 		}
-		if(in_array( 'woocommerce-discounts-plus/index.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) )){
+		if(in_array( 'woocommerce-discounts-plus/index.php', $active_plugins )){
 			$status[] = 'woocommerce-discounts-plus';
 		}		
+		
+		if(in_array( 'advanced-custom-fields/acf.php', $active_plugins )){
+			$status[] = 'acf';
+		}
+		
+		
 
 		return $status;
 	}

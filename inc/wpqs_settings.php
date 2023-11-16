@@ -23,7 +23,7 @@ $wpqs_custom_field_types = array(
 
 $premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role="alert">'.__("PREMIUM FEATURE", "wp-quick").'</div>';
 
-
+$wpqs_enabled = wpqs_enabled();
 
 ?>
 
@@ -36,7 +36,7 @@ $premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role=
 <?php endif; ?>
 
     <?php
-    $wpqs_enabled = wpqs_enabled();
+   
     ?>
 
     <div class="nav-tab-wrapper">
@@ -145,7 +145,7 @@ $premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role=
 
         <div class="wpqs_notes"></div><br />
         <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Implementation with shortcode', 'wp-quick'); ?>:</span>
-        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br />[WP-QUICKSHOP type="wp-e-commerce"]</pre>
+        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]</pre>
 
 
         <?php if(function_exists('wpqs_wc_cats')){ wpqs_wc_cats(); }else{ ?>
@@ -196,7 +196,7 @@ $premium_alert = $wpqs_pro?'':'<div class="alert alert-warning text-right" role=
                 <?php if(!empty($wpqs_custom_field_types)){
                     foreach ($wpqs_custom_field_types as $field_type => $field_name){
 
-                        $selected = ($wpqs_custom_field['type'] == $field_type)?'selected':'';
+                        $selected = (isset($wpqs_custom_field['type']) && $wpqs_custom_field['type'] == $field_type)?'selected':'';
                         echo '<option value="'.$field_type.'" '.$selected.'>'.$field_name.'</option>';
                     }
                 } ?>

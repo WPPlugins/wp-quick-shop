@@ -2,17 +2,20 @@
     if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     global $woocommerce, $wpqs_pro;
 
+	//pree($_SESSION);
 
 
-
-$wpqs_custom_field = get_option('wpqs_custom_field', array());
+	$wpqs_custom_field = get_option('wpqs_custom_field', array());
+	
     $is_custom_field = array_key_exists('active', $wpqs_custom_field);
+	
     if(!$is_custom_field || !$wpqs_pro){
 
         wpqs_unset_custom_field_session();
     }
 
     if(!in_array('woocommerce', $wpqs_enabled)){
+		echo __('WooCommerce is not ready yet.', 'wp-quick');
         return false;
     }
     $wpqse = wpqs_enabled();
@@ -20,8 +23,11 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
         echo __('Shopping cart is not ready yet.', 'wp-quick');
         return false;
     }
-
+	
+	if(!isset($woocommerce->cart)){ return false; }
+	//pree($woocommerce);exit;
     $cart_url = wc_get_cart_url();
+	
     $items = $woocommerce->cart->get_cart();
     $shop_page_url = get_permalink( wc_get_page_id( 'shop' ) );
 
@@ -47,7 +53,8 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
     //pree($args);
     $prdocuts_array = get_posts( $args );
     if(!empty($prdocuts_array)){
-
+		
+		
     ?>
     <div class="wp-quick-instructions">
     <?php echo wpqs_settings('instructions', true); ?>
@@ -72,6 +79,11 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
             <tr>
                     <td class="qs-center text-center"><?php echo __('Image', 'wp-quick'); ?></td>
                     <td colspan="3" class="qs-title"><?php echo __('Item', 'wp-quick'); ?></td>
+                  
+                    <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ ?>
+                    <td class="qs-<?php echo current($acf_field_arr); ?>"><?php echo end($acf_field_arr); ?></td>
+                    <?php } } } ?>
+                    
                     <td class="qs-price"><?php echo __('Price', 'wp-quick'); ?></td>
                     <td class="qs-qty"><?php echo __('Qty', 'wp-quick'); ?></td>
                     <td class="qs-stock"><?php echo __('Stock', 'wp-quick'); ?></td>
@@ -157,6 +169,11 @@ $wpqs_custom_field = get_option('wpqs_custom_field', array());
                       </a>
                       <?php endif; ?>
                     </td>
+                    
+                    <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ ?>
+                    <td class="qs-<?php echo $acf_key = current($acf_field_arr); ?>"><?php echo get_field($acf_key, $products->ID); ?></td>
+                    <?php } } } ?>
+                    
 
                     <td data-title="Price" class="qs-price"><?php echo get_woocommerce_currency_symbol().$price; ?></td>
 
