@@ -102,7 +102,7 @@
         $minimum_order_quantity = 0;
         $maximum_order_quantity = 0;
 
-
+        $terms_products = array();
 
         foreach($prdocuts_array as $products){
 
@@ -144,6 +144,50 @@
             //pre($product);
             $stock = $product->get_stock_quantity();
             $stock = ($stock>0?$stock:__('Available', 'wp-quick'));
+			
+			
+			$terms = get_the_terms ( $products->ID, 'product_cat' );
+			
+			
+			//wpqs_pree($terms);
+			if(!empty($terms)){
+				foreach($terms as $term){
+					
+					$terms_products[$term->name][$products->ID] = array(
+						'product_obj'=>$product,
+						'products_obj'=>$products,
+						'price'=>$price,
+						'minimum_order_quantity'=>$minimum_order_quantity,
+						'maximum_order_quantity'=>$maximum_order_quantity
+						
+					);
+				}
+			}
+			
+		}
+		//wpqs_pree($terms_products);
+		if(!empty($terms_products)){
+			$total_cats = array_keys($terms_products);
+			foreach($terms_products as $category_name=>$terms_product_iter){
+				
+				if(count($total_cats)>1){
+				
+?>
+				  <tr class="wpqs-category-title">
+				  <td colspan="<?php echo count($acf_fields)+8; ?>"><?php echo $category_name; ?></td>
+				  </tr>
+				  <?php
+				  
+				}
+				foreach($terms_product_iter as $product_id=>$terms_product_arr){
+				//wpqs_pree($terms_product_arr);
+				$products = $terms_product_arr['products_obj'];
+				$product = $terms_product_arr['product_obj'];
+				//$product = new WC_Product_Variable($products->ID);
+				
+				$price = $terms_product_arr['price'];
+				$minimum_order_quantity = $terms_product_arr['minimum_order_quantity'];
+				$maximum_order_quantity = $terms_product_arr['maximum_order_quantity'];
 
     ?>
               <tr id="product-<?php echo $products->ID; ?>" class="<?php echo $product->has_child() ? 'qs_var_product': '';?>" data-product="<?php echo $products->ID; ?>">
@@ -303,8 +347,9 @@
 
 
             }
+				}
 
-
+			}
         }
     ?>
                 </tbody>

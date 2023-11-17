@@ -392,7 +392,11 @@
 			$status[] = 'woocommerce-discounts-plus';
 		}		
 		
-		if(in_array( 'advanced-custom-fields/acf.php', $active_plugins )){
+		if(
+				in_array( 'advanced-custom-fields/acf.php', $active_plugins )
+			||
+				in_array('advanced-custom-fields-pro/acf.php', $active_plugins)
+		){
 			$status[] = 'acf';
 		}
 		
