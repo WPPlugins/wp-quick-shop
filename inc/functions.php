@@ -19,7 +19,14 @@
 			return $new_input;
 		}	
 	}		
+	
+	if(!function_exists('wpqs_array_search_values')){
 
+		function wpqs_array_search_values( $m_needle, $a_haystack, $b_strict = false){
+			return array_intersect_key( $a_haystack, array_flip( array_keys( $a_haystack, $m_needle, $b_strict)));
+		}
+		
+	}
 
 	if(!function_exists('wpqs_pre')){
 		function wpqs_pre($data){
@@ -91,6 +98,12 @@
 			if($sc_args['acf']){
 				$acf_fields = explode(',', $sc_args['acf']);	
 			}
+			
+			$fields_positions = array();
+			
+			if($sc_args['columns-position']){
+				$fields_positions = explode(',', $sc_args['columns-position']);	
+			}			
 				
 			include('wc-products-display.php');
 		}
@@ -331,7 +344,8 @@
 		wp_enqueue_script(
 			'wpqs-scripts',
 			plugins_url('js/common.js', dirname(__FILE__)),
-			array('jquery')
+			array('jquery'),
+			date('Ymdhi')
 		);
 
         wp_enqueue_script( 'underscore' );

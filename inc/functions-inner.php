@@ -185,8 +185,12 @@
 
 
                 $wpqs_options = isset($_POST['wpqs_options']) ? sanitize_wpqs_data($_POST['wpqs_options']) : array();
-
+				$wpqs_linked_user_role = isset($_POST['wpqs_linked_user_role']) ? sanitize_wpqs_data($_POST['wpqs_linked_user_role']) : array();
+			
                 update_option('wpqs_options', $wpqs_options);
+				update_option('wpqs_linked_user_role', $wpqs_linked_user_role);
+				
+					
             }
 
 

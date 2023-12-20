@@ -47,15 +47,52 @@
         'suppress_filters' => true,
 
     );
-
+	
+	
 
     if(function_exists('wpqs_posts')){ $args = wpqs_posts($args, $sc_args); }
     //pree($args);
     $prdocuts_array = get_posts( $args );
     if(!empty($prdocuts_array)){
+		//pree($fields_positions);
+		$columns_position = array(
+		
+									'item_image' => 1,
+									'item_title' => 2,
+									'acf_fields' => 3,
+									'item_price' => 4,
+									'item_qty' => 5,
+									'item_stock' => 6,
+									'custom_field' => 7,
+									'buy_btn' => 8,
+							);
+		//pree($columns_position);
+		if(is_array($fields_positions) && !empty($fields_positions)){
+			foreach($fields_positions as $field_position => $field_key){ $field_position++;
+				if(array_key_exists($field_key, $columns_position)){
+					$columns_position[$field_key] = $field_position;
+				}
+			}
+		}
+		//pree($columns_position);
+							
 		
 		
-    ?>
+		$re_arranged_columns = array();
+    
+		if(!empty($columns_position)){ for($col=1; $col<=count($columns_position); $col++){ 
+        	$fields = wpqs_array_search_values($col, $columns_position, true);
+			
+				foreach($fields as $field_key=>$position){
+					
+					$re_arranged_columns[] = $field_key;
+					
+				}
+			} 
+		} 
+		
+?>
+                
     <div class="wp-quick-instructions">
     <?php echo wpqs_settings('instructions', true); ?>
     </div>
@@ -77,20 +114,77 @@
           <table class="qs-table table w-100" style="width:100%;">
           <thead class="bg-dark text-white">
             <tr>
-                    <td class="qs-center text-center"><?php echo __('Image', 'wp-quick'); ?></td>
-                    <td colspan="3" class="qs-title"><?php echo __('Item', 'wp-quick'); ?></td>
+            
+            <?php 
+			
+				foreach($re_arranged_columns as $re_arranged_column){
+					
+					switch($re_arranged_column){
+						
+						case 'item_image':
+
+			?>
+							<td class="qs-center text-center"><?php echo __('Image', 'wp-quick'); ?></td>
+                    
+            <?php 
+						break;
+						
+						case 'item_title':						
+			?>
+							<td colspan="3" class="qs-title"><?php echo __('Item', 'wp-quick'); ?></td>
+			<?php
+						break;	
+						
+						case 'acf_fields':	        
+			?>       
                   
                     <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ ?>
-                    <td class="qs-<?php echo current($acf_field_arr); ?>"><?php echo end($acf_field_arr); ?></td>
+							<td class="qs-<?php echo current($acf_field_arr); ?>"><?php echo end($acf_field_arr); ?></td>
                     <?php } } } ?>
+			<?php
+			  			 break;	    
+						 
+						 case 'item_price':
+			?>		 
+						 
+							<td class="qs-price"><?php echo __('Price', 'wp-quick'); ?></td>
                     
-                    <td class="qs-price"><?php echo __('Price', 'wp-quick'); ?></td>
-                    <td class="qs-qty"><?php echo __('Qty', 'wp-quick'); ?></td>
-                    <td class="qs-stock"><?php echo __('Stock', 'wp-quick'); ?></td>
+ 			<?php
+			  			 break;	    
+						 
+						 case 'item_qty':						 
+			?>
+							<td class="qs-qty"><?php echo __('Qty', 'wp-quick'); ?></td>            						    
+			<?php
+			  			 break;	    
+						 
+						 case 'item_stock':
+			?>								                
+                    
+							<td class="qs-stock"><?php echo __('Stock', 'wp-quick'); ?></td>
+ 			<?php
+			  			 break;	    
+						 
+						 case 'custom_field':
+			?>	                   
+                    
                     <?php if($is_custom_field && $wpqs_pro) {?>
-                         <td><?php echo __($wpqs_custom_field['label'], 'wp-quick'); ?></td>
+							<td><?php echo __($wpqs_custom_field['label'], 'wp-quick'); ?></td>
                     <?php } ?>
-                    <td class="qs-buy"></td>
+  			<?php
+			  			 break;	    
+						 
+						 case 'buy_btn':
+			?>	                    
+                    
+							<td class="qs-buy"></td>
+  			<?php
+			  			 break;	 
+						 
+					}
+					
+				}
+			?>					
             </tr>
           </thead>
               <tbody>
@@ -105,6 +199,14 @@
         $terms_products = array();
 
         foreach($prdocuts_array as $products){
+			
+			if($wpqs_pro){
+				$wpqs_users_list = get_post_meta($products->ID, 'wpqs-users-list', true);
+				if(is_array($wpqs_users_list) && !empty($wpqs_users_list) && !in_array(get_current_user_id(), $wpqs_users_list)){
+					continue;
+				}
+				
+			}
 
 //            $product = new WC_Product($products->ID);
             $product = new WC_Product_Variable($products->ID);
@@ -192,7 +294,18 @@
     ?>
               <tr id="product-<?php echo $products->ID; ?>" class="<?php echo $product->has_child() ? 'qs_var_product': '';?>" data-product="<?php echo $products->ID; ?>">
 
-                    <td data-title="Image" class="qs-center text-center">
+
+
+          <?php 
+			
+				foreach($re_arranged_columns as $re_arranged_column){
+					
+					switch($re_arranged_column){
+						
+						case 'item_image':
+
+			?>
+						<td data-title="Image" data-key="<?php echo $re_arranged_column; ?>" class="qs-center text-center">
 
                         <?php $featured_image = wp_get_attachment_image_src( get_post_thumbnail_id($products->ID)); ?>
                         <?php if($featured_image) { //pre($featured_image);?>
@@ -201,52 +314,109 @@
                         </a>
                         <?php } ?>
 
-                    </td>
-
-                    <td data-title="Title" class="qs-title" colspan="3">
+						</td>
+                    
+            <?php 
+						break;
+						
+						case 'item_title':						
+			?>
+						<td data-title="Title" data-key="<?php echo $re_arranged_column; ?>" class="qs-title" colspan="3">
                       
-                      <?php if(!$product->has_child()): ?>
-                      <a href="<?php echo get_the_permalink($products->ID); ?>" title="<?php echo $products->post_title; ?>" target="_blank">
-                      <?php endif; ?>
-					  <?php echo $products->post_title.($product->has_child() ? ' '.__('(Options)', 'wp-quick') : ''); ?>
-                      <?php if(!$product->has_child()): ?>
-                      </a>
-                      <?php endif; ?>
-                    </td>
-                    
-                    <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ ?>
-                    <td class="qs-<?php echo $acf_key = current($acf_field_arr); ?>"><?php echo get_field($acf_key, $products->ID); ?></td>
+						  <?php if(!$product->has_child()): ?>
+                          <a href="<?php echo get_the_permalink($products->ID); ?>" title="<?php echo $products->post_title; ?>" target="_blank">
+                          <?php endif; ?>
+                          <?php echo $products->post_title.($product->has_child() ? ' '.__('(Options)', 'wp-quick') : ''); ?>
+                          <?php if(!$product->has_child()): ?>
+                          </a>
+                          <?php endif; ?>
+                        </td>
+			<?php
+						break;	
+						
+						case 'acf_fields':	        
+			?>       
+                  
+                   <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ ?>
+                    <td data-key="<?php echo $re_arranged_column; ?>" class="qs-<?php echo $acf_key = current($acf_field_arr); ?>"><?php echo get_field($acf_key, $products->ID); ?></td>
                     <?php } } } ?>
+			<?php
+			  			 break;	    
+						 
+						 case 'item_price':
+			?>		 
+						 
+							<td data-title="Price" data-key="<?php echo $re_arranged_column; ?>" class="qs-price"><?php echo get_woocommerce_currency_symbol().$price; ?></td>
                     
-
-                    <td data-title="Price" class="qs-price"><?php echo get_woocommerce_currency_symbol().$price; ?></td>
-
-                    <?php
+ 			<?php
+			  			 break;	    
+						 
+						 case 'item_qty':						 
+			?>
+							 <?php
 
                         $quantity_name = ($product->has_child() ? "var[{$products->ID}][quantity]" : "prod[{$products->ID}]");
 
                     ?>
 
-                    <td data-title="Qty" class="qs-qty"><input size="2" pid="<?php echo $products->ID; ?>" name="<?php echo $quantity_name; ?>" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>
+							<td data-title="Qty" data-key="<?php echo $re_arranged_column; ?>" class="qs-qty"><input size="2" pid="<?php echo $products->ID; ?>" name="<?php echo $quantity_name; ?>" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>					    
+			<?php
+			  			 break;	    
+						 
+						 case 'item_stock':
+			?>								                
+                    
+							<td data-title="Stock" data-key="<?php echo $re_arranged_column; ?>" class="qs-stock"><?php echo $stock; ?></td>
+ 			<?php
+			  			 break;	    
+						 
+						 case 'custom_field':
+			?>	                   
+                    
+							 <?php if($is_custom_field && $wpqs_pro){ ?>
+        
+                            <td data-title="<?php echo $wpqs_custom_field['label'] ?>" data-key="<?php echo $re_arranged_column; ?>">
+        
+                                
+        
+                                 <?php $custom_field = wpqs_custom_field_html($products->ID); echo $custom_field['field']; ?>
+        
+        
+        
+                            </td>
+        
+                           <?php }?>
+  			<?php
+			  			 break;	    
+						 
+						 case 'buy_btn':
+			?>	                    
+                    
+                            <td data-title="Buy" data-key="<?php echo $re_arranged_column; ?>" style="text-align:center;" class="qs-buy">
+                                <a  rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="<?php echo ($product->has_child() ? 'disabled' : '') ?> button btn btn-sm small btn-primary px-3 pt-0 pb-1 product_type_simple add_to_cart_button ajax_add_to_cart"><span><?php _e('Buy', 'wp-quick'); ?></span></a>
+                            </td>
+  			<?php
+			  			 break;	 
+						 
+					}
+					
+				}
+			?>		
+                    
 
-                    <td data-title="Stock" class="qs-stock"><?php echo $stock; ?></td>
-                  <?php if($is_custom_field && $wpqs_pro){ ?>
+                    
+                    
+                    
+                    
 
-                    <td data-title="<?php echo $wpqs_custom_field['label'] ?>">
+                    
 
-                        
+                   
 
-                         <?php echo wpqs_custom_field_html($products->ID)['field']; ?>
+                    
+                 
 
-
-
-                    </td>
-
-                   <?php }?>
-
-                    <td data-title="Buy" style="text-align:center;" class="qs-buy">
-                        <a  rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="<?php echo ($product->has_child() ? 'disabled' : '') ?> button btn btn-sm small btn-primary px-3 pt-0 pb-1 product_type_simple add_to_cart_button ajax_add_to_cart"><span><?php _e('Buy', 'wp-quick'); ?></span></a>
-                    </td>
+                    
 
                   <?php
 

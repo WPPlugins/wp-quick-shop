@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
 Requires at least: 3.0
 Tested up to: 6.4
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -77,6 +77,8 @@ Method-B:
 [Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.2.8 =
+* Quick shop columns position can be arranged with the settings. [19/12/2023][Thanks to Nick Sotiropoulos]
 = 1.2.7 =
 * Category based products grid on quick shop. [18/11/2023][Thanks to Nick Sotiropoulos]
 = 1.2.6 =
@@ -109,6 +111,8 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.2.8 =
+Quick shop columns position can be arranged with the settings.
 = 1.2.7 =
 Category based products grid on quick shop.
 = 1.2.6 =

@@ -164,9 +164,9 @@ jQuery(document).ready(function($){
 	});
 
 
-	$('.wpqs_options_card [name="wpqs_options"]').on('change', function(){
+	$('.wpqs_options_card [name^="wpqs_options"], .wpqs_options_card [name^="wpqs_linked_user_role"]').on('change', function(){
 
-		var all_checkboxes = $('.wpqs_options_card [name="wpqs_options"]');
+		var all_checkboxes = $('.wpqs_options_card [name^="wpqs_options"]');
 
 		var wpqs_options = {};
 
@@ -186,7 +186,8 @@ jQuery(document).ready(function($){
 
 			action: 'wpqs_update_options',
 			'wpqs_update_options_field': wpqs_obj.nonce,
-			'wpqs_options': wpqs_options
+			'wpqs_options': wpqs_options,
+			'wpqs_linked_user_role': $('select[name^="wpqs_linked_user_role"]').val(),
 
 		}
 

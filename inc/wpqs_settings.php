@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 
-global $wpqs_premium_link, $wpqs_data, $wpqs_pro, $wpdb, $wpqs_url;
+global $wpqs_premium_link, $wpqs_data, $wpqs_pro, $wpdb, $wpqs_url, $wp_roles;
 
 $instructions = wpqs_settings('instructions');
 $admin_url = get_admin_url();
@@ -100,9 +100,12 @@ $wpqs_enabled = wpqs_enabled();
                                 </div>
                             </div>
                         </div>
+                        
+                       
 
                         <div class="row">
                             <div class="col-12">
+                             <?php //pree($wpqs_options); ?>
                                 <ul class="mt-3">
 
                                     <!--Copy this li and paste it and change value and other things for auto working-->
@@ -112,6 +115,30 @@ $wpqs_enabled = wpqs_enabled();
                                             <?php echo __('Search box on products table', 'wp-docs'); ?> (<?php echo $wpqs_pro?__('Optional', 'wp-quick'):'<a href="'.esc_url($wpqs_premium_link).'" target="_blank" class="qs-premium" title="'.__('Go Premium', 'wp-quick').'">'.__('Premium', 'wp-quick').'</a>'; ?>) - <a href="https://www.youtube.com/embed/rRKYoalkyJc" class="qs-link" target="_blank"><?php echo __('Video Tutorial', 'wp-quick'); ?></a>
                                         </label>
                                     </li>
+                                    
+                                    <li>
+                                        <label for="wpqs_options_linked_user_role">
+                                            <input <?php checked(array_key_exists('linked_user_option', $wpqs_options)); ?> type="checkbox" name="wpqs_options" value="linked_user_option" id="wpqs_options_linked_user_role"  />
+                                            <?php echo __('WooCommerce Products Linked/Assigned to User Accounts/Roles', 'wp-docs'); ?> (<?php echo $wpqs_pro?__('Optional', 'wp-quick'):'<a href="'.esc_url($wpqs_premium_link).'" target="_blank" class="qs-premium" title="'.__('Go Premium', 'wp-quick').'">'.__('Premium', 'wp-quick').'</a>'; ?>) <a style="display:none" href="https://www.youtube.com/embed/rRKYoalkyJc" class="qs-link" target="_blank"><?php echo __('Video Tutorial', 'wp-quick'); ?></a>
+<br />
+                                            <?php
+											
+if(!empty($wp_roles)){
+	$wpqs_linked_user_role = get_option('wpqs_linked_user_role');
+	$wpqs_linked_user_role = (is_array($wpqs_linked_user_role)?$wpqs_linked_user_role:array());
+	?>
+<select name="wpqs_linked_user_role[]" multiple="multiple" style="width:100%;
+height:150px;">
+<?php foreach ( $wp_roles->roles as $key=>$value ): ?>
+<option value="<?php echo $key; ?>" <?php selected(in_array($key, $wpqs_linked_user_role)); ?>><?php echo $value['name']; ?></option>
+<?php endforeach; ?>
+<?php
+}
+?>
+</select>
+
+                                        </label>
+                                    </li>                                    
 
 
 
@@ -145,7 +172,7 @@ $wpqs_enabled = wpqs_enabled();
 
         <div class="wpqs_notes"></div><br />
         <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Implementation with shortcode', 'wp-quick'); ?>:</span>
-        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]</pre>
+        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label" columns-position="item_title,item_image,item_qty,item_price,buy_btn"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]</pre>
 
 
         <?php if(function_exists('wpqs_wc_cats')){ wpqs_wc_cats(); }else{ ?>
