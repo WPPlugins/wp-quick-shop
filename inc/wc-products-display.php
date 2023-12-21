@@ -48,11 +48,46 @@
 
     );
 	
+	//pree($meta_keys);
+	if(!empty($meta_keys)){
+		$args['meta_query'] = array();
+		
+		foreach($meta_keys as $meta_data){
+			
+			$meta_data = explode('|', $meta_data);
+			
+			$meta_key = $meta_data[0];
+			$meta_value = (count($meta_data)==2?$meta_data[1]:'');
+			
+			if($meta_value){
+				$_meta_params = array(
+											'key'   => $meta_key,
+											'compare' => '=',
+											'value' => $meta_value,
+									);
+			}else{
+				$_meta_params = array(
+											'key'   => $meta_key,
+											'compare' => 'EXISTS',
+									);
+			}
+									
+			$args['meta_query'][] = $_meta_params;
+			
+			
+						
+						
+		}
+		
+		
+		$args['post_status'] = array('any');
+	}
 	
 
     if(function_exists('wpqs_posts')){ $args = wpqs_posts($args, $sc_args); }
-    //pree($args);
+    //pree($args);exit;
     $prdocuts_array = get_posts( $args );
+	
     if(!empty($prdocuts_array)){
 		//pree($fields_positions);
 		$columns_position = array(
@@ -324,12 +359,21 @@
 						<td data-title="Title" data-key="<?php echo $re_arranged_column; ?>" class="qs-title" colspan="3">
                       
 						  <?php if(!$product->has_child()): ?>
-                          <a href="<?php echo get_the_permalink($products->ID); ?>" title="<?php echo $products->post_title; ?>" target="_blank">
+                          <a href="<?php echo get_the_permalink($products->ID); ?>" title="<?php echo $products->post_title; ?>" class="qs-linked-title" target="_blank">
                           <?php endif; ?>
+                          
                           <?php echo $products->post_title.($product->has_child() ? ' '.__('(Options)', 'wp-quick') : ''); ?>
+                          
                           <?php if(!$product->has_child()): ?>
                           </a>
                           <?php endif; ?>
+                          
+                           <?php if(!$product->has_child()): ?>
+                          
+                          <span class="qs-plain-title"><?php echo $products->post_title.($product->has_child() ? ' '.__('(Options)', 'wp-quick') : ''); ?></span>
+                          
+                           <?php endif; ?>
+                          
                         </td>
 			<?php
 						break;	

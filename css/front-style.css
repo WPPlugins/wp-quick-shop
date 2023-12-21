@@ -3,7 +3,8 @@
 /* CSS Document */
 
 .archive .thumbnail-quantity.quantity,
-.related.products .thumbnail-quantity.quantity{
+.related.products .thumbnail-quantity.quantity,
+.qs-plain-title{
 	display: none;
 }	
 

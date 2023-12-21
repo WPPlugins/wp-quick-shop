@@ -77,6 +77,8 @@
 		$sc_args['cats'] = isset($sc_args['cats'])?$sc_args['cats']:'';
 		
 		$sc_args['acf'] = isset($sc_args['acf'])?$sc_args['acf']:'';
+		
+		$sc_args['meta_key'] = isset($sc_args['meta-key'])?$sc_args['meta-key']:'';
 
 
         $wpqs_enabled = wpqs_enabled();
@@ -93,18 +95,22 @@
 					
 			){
 			
-			$acf_fields = array();
+			$acf_fields = $meta_keys = $fields_positions = array();
 			
 			if($sc_args['acf']){
 				$acf_fields = explode(',', $sc_args['acf']);	
 			}
 			
-			$fields_positions = array();
+			//pree($sc_args);
+			
+			if($sc_args['meta_key']){
+				$meta_keys = explode(',', $sc_args['meta_key']);	
+			}
 			
 			if($sc_args['columns-position']){
 				$fields_positions = explode(',', $sc_args['columns-position']);	
 			}			
-				
+			//pree($meta_keys);	
 			include('wc-products-display.php');
 		}
 

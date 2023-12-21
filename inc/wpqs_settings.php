@@ -172,7 +172,7 @@ height:150px;">
 
         <div class="wpqs_notes"></div><br />
         <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Implementation with shortcode', 'wp-quick'); ?>:</span>
-        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label" columns-position="item_title,item_image,item_qty,item_price,buy_btn"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]</pre>
+        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label" columns-position="item_title,item_image,item_qty,item_price,buy_btn" meta-key="key|value or simply key to check for existence"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]</pre>
 
 
         <?php if(function_exists('wpqs_wc_cats')){ wpqs_wc_cats(); }else{ ?>
