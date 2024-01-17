@@ -79,8 +79,25 @@
 		$sc_args['acf'] = isset($sc_args['acf'])?$sc_args['acf']:'';
 		
 		$sc_args['meta_key'] = isset($sc_args['meta-key'])?$sc_args['meta-key']:'';
+		
+		$sc_args['sort-by'] = isset($sc_args['sort-by'])?$sc_args['sort-by']:'';
+		
+		$sc_args['order-by'] = isset($sc_args['order-by'])?$sc_args['order-by']:'';
+		
+		$sc_args['category-sort-by'] = isset($sc_args['category-sort-by'])?$sc_args['category-sort-by']:'';
+		
+		
 
-
+		$sort_by = $sc_args['sort-by'];
+		
+		$order_by = strtolower($sc_args['order-by']);
+		
+		$category_sort_by = strtolower($sc_args['category-sort-by']);
+		$category_sort_by_arr = ($category_sort_by?explode(',', $category_sort_by):'');
+		
+		$category_sort_by_arr = (is_array($category_sort_by_arr)?array_filter($category_sort_by_arr):array());
+		
+			
         $wpqs_enabled = wpqs_enabled();
 		if(
 			(

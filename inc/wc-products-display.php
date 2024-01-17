@@ -90,6 +90,12 @@
 	
     if(!empty($prdocuts_array)){
 		//pree($fields_positions);
+		
+		$acf_fields_set = array();
+		if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){
+			$acf_fields_set[current($acf_field_arr)] = end($acf_field_arr);
+		}}}
+		
 		$columns_position = array(
 		
 									'item_image' => 1,
@@ -104,19 +110,25 @@
 		//pree($columns_position);
 		if(is_array($fields_positions) && !empty($fields_positions)){
 			foreach($fields_positions as $field_position => $field_key){ $field_position++;
-				if(array_key_exists($field_key, $columns_position)){
+				//pre($field_key);
+				if(array_key_exists($field_key, $columns_position) || array_key_exists($field_key, $acf_fields_set)){
 					$columns_position[$field_key] = $field_position;
 				}
 			}
 		}
-		//pree($columns_position);
+		//pre($columns_position);
 							
 		
 		
 		$re_arranged_columns = array();
-    
+    	
+		//pre($columns_position);
+		
 		if(!empty($columns_position)){ for($col=1; $col<=count($columns_position); $col++){ 
+
         	$fields = wpqs_array_search_values($col, $columns_position, true);
+			
+			//pre($fields);
 			
 				foreach($fields as $field_key=>$position){
 					
@@ -125,11 +137,13 @@
 				}
 			} 
 		} 
-		
+	
+	//pre($sort_by);pre($order_by);		
+	//pre($category_sort_by_arr);
 ?>
                 
     <div class="wp-quick-instructions">
-    <?php echo wpqs_settings('instructions', true); ?>
+    <?php echo wp_kses_post(stripslashes(wpqs_settings('instructions', true))); ?>
     </div>
     <form action="<?php echo $cart_url; ?>" method="post" style="max-width: 100%">
     <?php wp_nonce_field( 'qs_bulk', 'qs_bulk_field' ); ?>
@@ -151,8 +165,13 @@
             <tr>
             
             <?php 
-			
+				
+				//pre($acf_fields_set);
+				//pre($re_arranged_columns);
+				
 				foreach($re_arranged_columns as $re_arranged_column){
+					
+					//pre($re_arranged_column);
 					
 					switch($re_arranged_column){
 						
@@ -173,9 +192,15 @@
 						case 'acf_fields':	        
 			?>       
                   
-                    <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ ?>
-							<td class="qs-<?php echo current($acf_field_arr); ?>"><?php echo end($acf_field_arr); ?></td>
-                    <?php } } } ?>
+                    <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ 
+							
+							$acf_field_key = current($acf_field_arr);
+							
+							if(!array_key_exists($acf_field_key, $columns_position)){
+					?>
+							<td class="qs-<?php echo $acf_field_key; ?>"><?php echo end($acf_field_arr); ?></td>
+                            
+                    <?php } } } } ?>
 			<?php
 			  			 break;	    
 						 
@@ -216,6 +241,17 @@
   			<?php
 			  			 break;	 
 						 
+						 default:
+						 	
+							if(array_key_exists($re_arranged_column, $acf_fields_set)){
+			?>								
+							<td class="qs-<?php echo $re_arranged_column; ?>"><?php echo $acf_fields_set[$re_arranged_column]; ?></td>
+			
+            <?php
+							}
+							
+						 break;
+						 
 					}
 					
 				}
@@ -232,7 +268,9 @@
         $maximum_order_quantity = 0;
 
         $terms_products = array();
-
+		$terms_arr = array();
+		//pre($prdocuts_array);
+		
         foreach($prdocuts_array as $products){
 			
 			if($wpqs_pro){
@@ -286,11 +324,15 @@
 			$terms = get_the_terms ( $products->ID, 'product_cat' );
 			
 			
-			//wpqs_pree($terms);
+			//wpqs_pre($terms);
+			
 			if(!empty($terms)){
 				foreach($terms as $term){
+					$terms_arr[$term->term_id] = array('name'=>$term->name, 'slug'=>$term->slug);
 					
-					$terms_products[$term->name][$products->ID] = array(
+					
+					
+					$terms_products[$term->term_id][$products->ID] = array(
 						'product_obj'=>$product,
 						'products_obj'=>$products,
 						'price'=>$price,
@@ -302,16 +344,19 @@
 			}
 			
 		}
-		//wpqs_pree($terms_products);
+		//wpqs_pre($terms_products);
+		//pre($terms_arr);
+		
+		$sort_attrib = '';
 		if(!empty($terms_products)){
 			$total_cats = array_keys($terms_products);
-			foreach($terms_products as $category_name=>$terms_product_iter){
+			foreach($terms_products as $category_id=>$terms_product_iter){
 				
 				if(count($total_cats)>1){
 				
 ?>
-				  <tr class="wpqs-category-title">
-				  <td colspan="<?php echo count($acf_fields)+8; ?>"><?php echo $category_name; ?></td>
+				  <tr class="wpqs-category-title" data-category="<?php echo $category_slug = $terms_arr[$category_id]['slug']; ?>">
+				  <td colspan="<?php echo count($acf_fields)+8; ?>"><?php echo $terms_arr[$category_id]['name']; ?></td>
 				  </tr>
 				  <?php
 				  
@@ -325,9 +370,11 @@
 				$price = $terms_product_arr['price'];
 				$minimum_order_quantity = $terms_product_arr['minimum_order_quantity'];
 				$maximum_order_quantity = $terms_product_arr['maximum_order_quantity'];
+				
+				
 
     ?>
-              <tr id="product-<?php echo $products->ID; ?>" class="<?php echo $product->has_child() ? 'qs_var_product': '';?>" data-product="<?php echo $products->ID; ?>">
+              <tr id="product-<?php echo $products->ID; ?>" class="<?php echo $product->has_child() ? 'qs_var_product': '';?>" data-product="<?php echo $products->ID; ?>" data-category="<?php echo $category_slug; ?>">
 
 
 
@@ -381,9 +428,14 @@
 						case 'acf_fields':	        
 			?>       
                   
-                   <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ ?>
-                    <td data-key="<?php echo $re_arranged_column; ?>" class="qs-<?php echo $acf_key = current($acf_field_arr); ?>"><?php echo get_field($acf_key, $products->ID); ?></td>
-                    <?php } } } ?>
+                   <?php if(!empty($acf_fields)){ foreach($acf_fields as $acf_field){ $acf_field_arr = explode('|', $acf_field); if(count($acf_field_arr)==2){ 
+				   
+				   			$acf_key = current($acf_field_arr);
+							
+							if(!array_key_exists($acf_key, $columns_position)){
+				   ?>
+                    <td data-key="<?php echo $re_arranged_column; ?>" class="qs-<?php echo $acf_key; ?>"><?php echo get_field($acf_key, $products->ID); ?></td>
+                    <?php } } } } ?>
 			<?php
 			  			 break;	    
 						 
@@ -441,6 +493,20 @@
                             </td>
   			<?php
 			  			 break;	 
+						 
+						 default:
+						 
+						 	if(array_key_exists($re_arranged_column, $acf_fields_set)){
+						 
+			?>
+            				<td data-key="<?php echo $re_arranged_column; ?>" class="qs-<?php echo $re_arranged_column; ?>"><?php echo get_field($re_arranged_column, $products->ID); ?></td>
+                            
+			
+            <?php		
+			
+						}			 
+						 
+						 break;
 						 
 					}
 					
@@ -582,6 +648,77 @@
         </div>
           </div>
     </div>
+<script type="text/javascript" language="javascript">
+	jQuery(document).ready(function($){
+		
+		function sortTable(table, sort_by, order) {
+			//console.log(sort_by+' - '+order);
+			var asc   = order === 'asc',
+				tbody = table.find('tbody');
+		
+			tbody.find('tr').sort(function(a, b) {
+				if (asc) {
+					return +$(a).data(sort_by) - +$(b).data(sort_by);
+				} else {
+					return +$(b).data(sort_by) - +$(a).data(sort_by);
+				}
+			}).appendTo(tbody);
+		}
+
+
+		var sort_by = '<?php echo $sort_by; ?>';
+		var order_by = '<?php echo $order_by; ?>';
+		var category_sort_by_arr = '<?php echo implode(",", $category_sort_by_arr); ?>';
+		var category_sort_by = category_sort_by_arr.split(',');
+		
+		//console.log(category_sort_by);
+		
+		order_by = (order_by=='asc'?order_by:'desc');
+		
+		if(sort_by){
+			var elem_wrapper = 'table.qs-table';
+			var elem_str = elem_wrapper+' tbody tr td[data-key="'+sort_by+'"]';
+			
+			if($(elem_wrapper).length>0){
+				
+				if($(elem_str).length>0){
+					
+					$.each($(elem_str), function(i,v){
+						var html_str = $.trim($(this).html());
+						$(this).parent().attr('data-sort', html_str);
+					});
+					
+					sortTable($(elem_wrapper), 'sort', order_by);
+					
+					$.each($('tr.wpqs-category-title'), function(i,v){
+						$(this).insertAfter($(elem_wrapper+' tbody').find('tr').last());
+					});
+					
+					$.each($('tr.wpqs-category-title'), function(i,v){
+						
+						var cat_title = $(this).data('category');
+						
+						var first_cat_product = 'tr[data-category="'+cat_title+'"]';
+						
+						if($(first_cat_product).length>0){
+							$(this).insertBefore($(first_cat_product).eq(0));
+						}
+						
+					});
+					category_sort_by.reverse();
+					//console.log(category_sort_by);
+					$.each(category_sort_by, function(i,v){
+						$(elem_wrapper+' tbody').prepend($('tr[data-category="'+v+'"]'));
+					});
+				}
+				
+				
+				
+			}
+		}
+		
+	});
+</script>    
     </form>
     <?php
     }

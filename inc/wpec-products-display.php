@@ -44,7 +44,7 @@ if(!empty($prdocuts_array)){
 	
 ?>
 <div class="wp-quick-instructions">
-<?php echo wpqs_settings('instructions', true); ?>
+<?php echo wp_kses_post(stripslashes(wpqs_settings('instructions', true))); ?>
 </div>
 <form action="<?php echo $cart_url; ?>" method="post">
 <?php wp_nonce_field( 'qs_bulk', 'qs_bulk_field' ); ?>

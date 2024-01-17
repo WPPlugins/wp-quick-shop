@@ -76,7 +76,7 @@ $wpqs_enabled = wpqs_enabled();
 
                     <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Instructions for buyers', 'wp-quick'); ?>:</span><br />
 
-                    <textarea name="wpqs_settings[instructions]"><?php echo $instructions; ?></textarea>
+                    <textarea name="wpqs_settings[instructions]"><?php echo stripslashes($instructions); ?></textarea>
 
 
 
@@ -172,7 +172,7 @@ height:150px;">
 
         <div class="wpqs_notes"></div><br />
         <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Implementation with shortcode', 'wp-quick'); ?>:</span>
-        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label" columns-position="item_title,item_image,item_qty,item_price,buy_btn" meta-key="key|value or simply key to check for existence"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]</pre>
+        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label" columns-position="item_title,item_image,item_qty,item_price,buy_btn,field-name" meta-key="key|value or simply key to check for existence" sort-by="field-name" order-by="ASC|DESC" category-sort-by="comma separated product categories slug in order"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]</pre>
 
 
         <?php if(function_exists('wpqs_wc_cats')){ wpqs_wc_cats(); }else{ ?>
@@ -400,7 +400,7 @@ height:150px;">
 <!--                                                <pre><code class="css">--><?php //echo $custom_style_text ?><!--</code></pre>-->
                                                 <label for="wpqs_custom_styling"><?php _e('Custom Styling', 'wp-quick'); ?>:</label>
                                                 <textarea class="form-control" rows="20" id="wpqs_custom_styling" name="wpqs_styling_settings[custom_style_text]">
-                                                    <?php echo $custom_style_text ?>
+                                                    <?php echo stripslashes($custom_style_text); ?>
                                                 </textarea>
 
                                             </div>
