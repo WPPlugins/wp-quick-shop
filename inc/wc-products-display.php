@@ -37,6 +37,7 @@
             $added_items[$values['product_id']] = $values['quantity'];
         }
     }
+	//pree($added_items);
     $args = array(
         'posts_per_page'   => -1,
         'offset'           => 0,
@@ -264,14 +265,18 @@
 
               <?php
 
-        $minimum_order_quantity = 0;
-        $maximum_order_quantity = 0;
+
 
         $terms_products = array();
 		$terms_arr = array();
 		//pre($prdocuts_array);
 		
+		//pree($added_items);
+		
         foreach($prdocuts_array as $products){
+			
+			$minimum_order_quantity = 0;
+        	$maximum_order_quantity = 0;
 			
 			if($wpqs_pro){
 				$wpqs_users_list = get_post_meta($products->ID, 'wpqs-users-list', true);
@@ -300,11 +305,13 @@
                 }
 
             }
-
-
+			
+			//pree($products->ID);
+			
             if(array_key_exists($products->ID, $added_items)){
                 $minimum_order_quantity = $added_items[$products->ID];
             }
+			
 
             if(function_exists('wpbo_get_applied_rule_obj')){
                 if(function_exists('wpbo_get_value_from_rule')){
@@ -455,7 +462,7 @@
 
                     ?>
 
-							<td data-title="Qty" data-key="<?php echo $re_arranged_column; ?>" class="qs-qty"><input size="2" pid="<?php echo $products->ID; ?>" name="<?php echo $quantity_name; ?>" value="<?php echo $minimum_order_quantity; ?>" type="text" class="qty-box" /></td>					    
+							<td data-title="Qty" data-key="<?php echo $re_arranged_column; ?>" class="qs-qty"><input size="2" pid="<?php echo $products->ID; ?>" name="<?php echo $quantity_name; ?>" value="<?php echo $minimum_order_quantity?$minimum_order_quantity:''; ?>" type="text" class="qty-box" /></td>					    
 			<?php
 			  			 break;	    
 						 
@@ -489,7 +496,7 @@
 			?>	                    
                     
                             <td data-title="Buy" data-key="<?php echo $re_arranged_column; ?>" style="text-align:center;" class="qs-buy">
-                                <a  rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="<?php echo ($product->has_child() ? 'disabled' : '') ?> button btn btn-sm small btn-primary px-3 pt-0 pb-1 product_type_simple add_to_cart_button ajax_add_to_cart"><span><?php _e('Buy', 'wp-quick'); ?></span></a>
+                                <a rel="nofollow" data-quantity="<?php echo $minimum_order_quantity; ?>" data-quantity-min="<?php echo $minimum_order_quantity; ?>" data-quantity-max="<?php echo $maximum_order_quantity; ?>" href="<?php echo $shop_page_url; ?>/?add-to-cart=<?php echo $products->ID; ?>" data-product_id="<?php echo $products->ID; ?>" data-product_sku="<?php echo $product->get_sku(); ?>" class="<?php echo ($product->has_child() ? 'disabled' : '') ?> button btn btn-sm small btn-primary px-3 pt-0 pb-1 product_type_simple add_to_cart_button ajax_add_to_cart"><span><?php _e('Buy', 'wp-quick'); ?></span></a>
                             </td>
   			<?php
 			  			 break;	 
@@ -683,8 +690,10 @@
 				
 				if($(elem_str).length>0){
 					
+					//console.log($(elem_str));
+					
 					$.each($(elem_str), function(i,v){
-						var html_str = $.trim($(this).html());
+						var html_str = parseInt($.trim($(this).html()));
 						$(this).parent().attr('data-sort', html_str);
 					});
 					
@@ -710,6 +719,8 @@
 					$.each(category_sort_by, function(i,v){
 						$(elem_wrapper+' tbody').prepend($('tr[data-category="'+v+'"]'));
 					});
+					
+					sortTable($(elem_wrapper), 'sort', order_by);
 				}
 				
 				
