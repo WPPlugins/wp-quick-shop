@@ -5,7 +5,7 @@ global $wpqs_premium_link, $wpqs_data, $wpqs_pro, $wpdb, $wpqs_url, $wp_roles;
 
 $instructions = wpqs_settings('instructions');
 $admin_url = get_admin_url();
-$tab_index = isset($_GET['t']) ? $_GET['t'] : 0;
+$tab_index = (int)(isset($_GET['t']) ? esc_attr($_GET['t']) : 0);
 
 
 $wpqs_custom_field = get_option('wpqs_custom_field', array());
@@ -467,10 +467,11 @@ height:150px;">
 
             <?php if (isset($_GET['page']) && $_GET['page']=='wp_quickshop' && isset($_GET['t'])) :
 
-            $t = isset($_REQUEST['t']) ? $_REQUEST['t'] : 0;
-            $t = isset($_POST['wpqs_tn']) ? $_POST['wpqs_tn'] : $t;
+            $t = (int)(isset($_REQUEST['t']) ? esc_attr($_REQUEST['t']) : 0);
+            $t = (int)(isset($_POST['wpqs_tn']) ? esc_attr($_POST['wpqs_tn']) : $t);
             $t = trim($t);
-
+			
+				if(is_numeric($t)){
             ?>
             setTimeout(function() {
 
@@ -478,7 +479,12 @@ height:150px;">
 
             }, 100);
 
-            <?php endif; ?>
+            <?php 
+				}
+			
+			endif; 
+			
+			?>
 
 
 

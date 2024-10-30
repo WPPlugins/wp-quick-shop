@@ -13,7 +13,7 @@
 					$new_input = sanitize_email($new_input);
 				}
 				if(stripos($new_input, 'http') || wp_http_validate_url($new_input)){
-					$new_input = esc_url($new_input);
+					$new_input = esc_url_raw($new_input);
 				}			
 			}	
 			return $new_input;
@@ -214,7 +214,7 @@
 
 
                     $wpqs_enabled = wpqs_enabled();
-                    $wpqs_variable_array = isset($_POST['var']) ? $_POST['var'] : array();
+                    $wpqs_variable_array = isset($_POST['var']) ? sanitize_wpqs_data($_POST['var']) : array();
 
 
 

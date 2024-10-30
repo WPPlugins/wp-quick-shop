@@ -1,9 +1,9 @@
 ﻿=== WP Quick Shop ===
-Contributors: fahadmahmood
-Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
+Contributors: fahadmahmood, invoicepress
+Tags: woocommerce, wp-e-commerce, shopping, cart for quick shop, bulk products and orders
 Requires at least: 3.0
-Tested up to: 6.4
-Stable tag: 1.3.1
+Tested up to: 6.6
+Stable tag: 1.3.2
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -77,6 +77,8 @@ Method-B:
 [Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.3.2 =
+* Fix: This plugin has been closed as of October 30, 2024 and is not available for download. This closure is temporary, pending a full review. [30/10/2024][Thanks to Nick Sotiropoulos]
 = 1.3.1 =
 * Default qty. value managed on the quick shop page. [26/01/2024][Thanks to Nick Sotiropoulos]
 = 1.3.0 =
@@ -117,6 +119,8 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.3.2 =
+Fix: This plugin has been closed as of October 30, 2024 and is not available for download. This closure is temporary, pending a full review.
 = 1.3.1 =
 Default qty. value managed on the quick shop page.
 = 1.3.0 =
