@@ -1,9 +1,9 @@
 ﻿=== WP Quick Shop ===
-Contributors: fahadmahmood, invoicepress
-Tags: woocommerce, wp-e-commerce, shopping, cart for quick shop, bulk products and orders
+Contributors: fahadmahmood
+Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
 Requires at least: 3.0
-Tested up to: 6.6
-Stable tag: 1.3.2
+Tested up to: 6.8
+Stable tag: 1.3.3
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html

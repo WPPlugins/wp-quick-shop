@@ -3,7 +3,7 @@
 	Plugin Name: WP Quick Shop
 	Plugin URI: http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop
 	Description: WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
-	Version: 1.3.2
+	Version: 1.3.3
 	Author: Fahad Mahmood 
 	Author URI: https://www.androidbubbles.com
 	Text Domain: wp-quick
@@ -24,7 +24,7 @@
 	$wpqs_url = plugin_dir_url( __FILE__ );
 	$wpqs_pro = file_exists($wpqs_dir.'pro/wpqs_extended.php');
 	$wpqs_premium_link = 'https://shop.androidbubbles.com/product/wp-quick-shop-pro';//https://shop.androidbubble.com/products/wordpress-plugin?variant=36439508549787';//
-	$wpqs_data = get_plugin_data(__FILE__);
+	$wpqs_data = get_plugin_data(__FILE__, true, false);
     $wpqs_options = get_option('wpqs_options', array());
 	if($wpqs_pro){					
 		include($wpqs_dir.'pro/wpqs_extended.php');
