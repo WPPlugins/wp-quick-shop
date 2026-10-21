@@ -1,10 +1,12 @@
-﻿=== WP Quick Shop ===
+=== WP Quick Shop ===
 Contributors: fahadmahmood
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
-Requires at least: 3.0
-Tested up to: 6.8
-Stable tag: 1.3.3
-Requires PHP: 7.0
+Requires at least: 5.8
+Tested up to: 7.1
+Stable tag: 1.5.0
+Requires PHP: 7.4
+WC requires at least: 6.0
+WC tested up to: 11.5
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
@@ -31,7 +33,7 @@ Visit my blog and suggest good features which you want to see in this plugin.
 
 == Installation ==
 To use WP Quick Shop, you will need:
-* 	an installed and configured copy of [WordPress][] (version 3.0 or later).
+* 	an installed and configured copy of [WordPress][] (version 5.8 or later, PHP 7.4 or later).
 *	FTP, SFTP or shell access to your web host
 
 == Screenshots ==
@@ -77,6 +79,27 @@ Method-B:
 [Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.5.0 =
+* New: toolbar with search (name or SKU), category filter and "in stock only" toggle: [WP-QUICKSHOP toolbar="yes"].
+* New: sortable column headers (item, price, SKU, stock) when the toolbar is on; sorting keeps products inside their category.
+* New: pagination: [WP-QUICKSHOP per-page="20"]. Quantities you enter are kept while paging and filtering.
+* New: SKU column: [WP-QUICKSHOP show-sku="yes"].
+* New: paste or upload a list of "SKU, quantity" lines to fill the table: [WP-QUICKSHOP import="yes"]. Variation SKUs select the matching options.
+* Compatibility: declared compatible with WooCommerce High-Performance Order Storage (HPOS).
+* Example: [WP-QUICKSHOP toolbar="yes" per-page="20" show-sku="yes" row-totals="yes" import="yes"]
+= 1.4.0 =
+* New: bulk "Add to Cart" now works over AJAX (no page reload) with a "Cart updated" message, cart total and "View cart" link. Add ajax="no" to the shortcode to use the classic form post.
+* New: quantity steppers (+/-) that respect stock, backorders and min/max rules.
+* New: live order total bar, and an optional per-row Total column: [WP-QUICKSHOP row-totals="yes"] (also positionable via columns-position="...,item_total,...").
+* New: prices use WooCommerce formatting (currency position, decimals, tax display, variable price ranges) and follow the chosen variation.
+* New: visible "Options" button for variable products; variations now match on every selected attribute and each row keeps its own state.
+* New: "Out of stock" and "On backorder" labels in the Stock column.
+* Security: escaped output throughout the table, settings screens and custom field; capability checks on settings and AJAX option saving; nonce failures now show a message; the product meta box save is nonce protected; custom CSS can no longer break out of its style tag.
+* Fix: Pro custom field no longer uses PHP sessions (WooCommerce session instead), so page caching and Site Health work; custom field values are saved correctly again (the AJAX URL was undefined) and the add-to-cart filter now returns cart item data.
+* Fix: fatal error on pages where WooCommerce is not active; PHP notices for missing shortcode attributes and category slug.
+* Fix: scripts and styles are versioned by plugin version instead of the current minute, so browsers can cache them.
+* Fix: quantity "blur, change" binding that never fired for blur.
+* Compatibility: tested up to WordPress 7.1 and WooCommerce 11.5; requires WordPress 5.8+ and PHP 7.4+.
 = 1.3.2 =
 * Fix: This plugin has been closed as of October 30, 2024 and is not available for download. This closure is temporary, pending a full review. [30/10/2024][Thanks to Nick Sotiropoulos]
 = 1.3.1 =

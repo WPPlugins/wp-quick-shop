@@ -1,127 +1,472 @@
 @charset "utf-8";
 
-/* CSS Document */
+/* ============================================
+   WP QUICK SHOP - FRONTEND TABLE STYLES
+   Modernized & Organized
+   ============================================ */
 
-.archive .thumbnail-quantity.quantity,
-.related.products .thumbnail-quantity.quantity,
-.qs-plain-title{
-	display: none;
-}	
+/* ---------- Design Tokens ---------- */
+:root {
+  --qs-primary: #ff9900;
+  --qs-primary-hover: #e68a00;
+  --qs-primary-soft: rgba(255, 153, 0, 0.08);
 
+  --qs-dark: #1f2937;
+  --qs-text: #111827;
+  --qs-text-muted: #6b7280;
+  --qs-text-inverse: #f9fafb;
 
-.qs-content table thead tr{
-	background-color:#eeeeee !important;
+  --qs-bg: #ffffff;
+  --qs-bg-subtle: #f8fafc;
+  --qs-bg-row: #ffffff;
+  --qs-bg-row-alt: #fafbfc;
+  --qs-bg-header: #1f2937;
+
+  --qs-border: #e5e7eb;
+  --qs-border-strong: #d1d5db;
+
+  --qs-radius-sm: 6px;
+  --qs-radius: 10px;
+  --qs-radius-lg: 14px;
+
+  --qs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --qs-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+
+  --qs-font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --qs-transition: 160ms ease;
 }
-.qs-content table tbody tr{ 
-	background-color:#f7f7f7 !important;
+
+/* ---------- Base Table Reset ---------- */
+.qs-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  background: var(--qs-bg);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-radius);
+  overflow: hidden;
+  box-shadow: var(--qs-shadow-sm);
 }
-.qs-box a.button, .qs-box input.button {
-	border-radius: 6px;
-	box-shadow: 0 2px 2px #dddddd !important;
-	color: #ffffff !important;
-	cursor: pointer;
-	font-family: Arial,Helvetica,sans-serif;
-	font-size: 12px;
-	font-weight: bold;
-	line-height: 12px;
-	margin: 2px;
-	display: inline-block;
-	padding: 6px 12px !important;
-	text-decoration: none;
-	min-width: 60px;
-}	
+
+.qs-content table td,
+.qs-content table th {
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid var(--qs-border);
+  vertical-align: middle;
+  color: var(--qs-text);
+  font-size: 14px;
+}
+
+.qs-content table thead tr {
+  background: var(--qs-bg-header) !important;
+}
+
+.qs-content table thead td,
+.qs-content table thead th {
+  color: var(--qs-text-inverse);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: none;
+  white-space: nowrap;
+}
+
+.qs-content table tbody tr {
+  background: var(--qs-bg-row) !important;
+  transition: background var(--qs-transition);
+}
+
+.qs-content table tbody tr:nth-child(even) {
+  background: var(--qs-bg-row-alt) !important;
+}
+
+.qs-content table tbody tr:hover {
+  background: var(--qs-primary-soft) !important;
+}
+
+.qs-content table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Table Cell Alignment ---------- */
+.qs-content table td {
+  text-align: center;
+}
+
+.qs-content table td.qs-title,
+.qs-content table td[data-key="item_title"] {
+  text-align: left;
+  font-weight: 500;
+}
+
+/* ---------- Category Section Rows ---------- */
+.qs-content table tr.wpqs-category-title {
+  background: var(--qs-bg-subtle) !important;
+}
+
+.qs-content table tr.wpqs-category-title td {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--qs-primary);
+  text-align: left;
+  padding: 10px 16px;
+  border-top: 1px solid var(--qs-border);
+  border-bottom: 1px solid var(--qs-border);
+}
+
+.qs-content table tr.wpqs-category-title:first-child td {
+  border-top: none;
+}
+
+/* ---------- Product Images ---------- */
+.wp-quick-img-thumbnail {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--qs-radius-sm);
+  border: 1px solid var(--qs-border);
+  background: var(--qs-bg-subtle);
+  transition: transform var(--qs-transition), box-shadow var(--qs-transition);
+  display: block;
+  margin: 0 auto;
+}
+
+.qs-content table tbody tr:hover .wp-quick-img-thumbnail {
+  transform: scale(1.05);
+  box-shadow: var(--qs-shadow);
+}
+
+/* ---------- Product Title Links ---------- */
+.qs-content .qs-linked-title {
+  color: var(--qs-text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--qs-transition);
+}
+
+.qs-content .qs-linked-title:hover {
+  color: var(--qs-primary);
+  text-decoration: underline;
+}
+
+/* Hide plain title when a linked title exists (original behaviour) */
+.qs-plain-title {
+  display: none;
+}
+
+/* If the product is a variation without a link, show the plain title */
+.qs-title:not(:has(.qs-linked-title)) .qs-plain-title {
+  display: inline;
+}
+
+/* ---------- Price ---------- */
+.qs-content .qs-price {
+  font-weight: 600;
+
+  color: var(--qs-text);
+  white-space: nowrap;
+}
+
+.qs-content .qs-price del {
+  color: var(--qs-text-muted);
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+.qs-content .qs-price ins {
+  text-decoration: none;
+  color: var(--qs-primary);
+  font-weight: 700;
+}
+
+/* ---------- Quantity Input ---------- */
 .qs-content table .qty-box {
-	background-color: #f8f8f8;
-	border: 1px solid #ccc;
-	border-radius: 0;
-	height: 32px;
-	line-height: normal;
-	padding: 3px 6px;
-	width: 44px;
-}
-.qs-box .box-heading {
-	background: #567304 none repeat scroll 0 0;
-	border: 1px solid #dbdee1;
-	border-radius: 7px 7px 0 0;
-	color: #fff;
-	font-family: Arial,Helvetica,sans-serif;
-	font-size: 14px;
-	font-weight: bold;
-	line-height: 14px;
-	padding: 8px 10px 7px;
-}		
-.qs-box .added_to_cart {
-    background: rgba(0, 0, 0, 0) url("../images/tick.png") no-repeat scroll center top / 26px auto;
-    color: #fff;
-    content: "";
-    display: inline;
-    float: right;
-    height: 26px;
-    margin: 2px 0 0;
-    overflow: hidden;
-    text-indent: 100%;
-    width: 26px;
+  width: 56px;
+  height: 36px;
+  padding: 4px 8px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--qs-text);
+  background: var(--qs-bg);
+  border: 1px solid var(--qs-border-strong);
+  border-radius: var(--qs-radius-sm);
+  box-shadow: var(--qs-shadow-sm) inset;
+  transition: border-color var(--qs-transition), box-shadow var(--qs-transition);
 }
 
-.qs-content table td{
-	color:#000;
-}
-.qs-content table td{
-	text-align:center;
-}
-
-.qs-content .qs-buy{
-	width:130px;
+.qs-content table .qty-box:focus {
+  outline: none;
+  border-color: var(--qs-primary);
+  box-shadow: 0 0 0 3px var(--qs-primary-soft);
 }
 
+/* ---------- Stock ---------- */
+.qs-content .qs-stock {
+  font-size: 12px;
+  font-weight: 600;
+  color: #059669; /* green = available */
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Buy Cell ---------- */
+.qs-content .qs-buy {
+  width: 130px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------- Buy / Add to Cart Buttons ---------- */
+.qs-box a.button,
+.qs-box input.button,
 .button.add_to_cart_button,
 .button.checkout-button,
 .woocommerce .button,
 .woocommerce button {
-	background: transparent none repeat scroll 0 0 !important;
-	background-color: #ff9900 !important;
-	color:#fff !important;
-	min-width:100px;
-	text-align:center;
-	border: 2px solid #ff9900 !important;
-}		
+  display: inline-block;
+  min-width: 80px;
+  padding: 7px 16px !important;
+  font-family: var(--qs-font);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: #fff !important;
+  background: var(--qs-primary) !important;
+  border: 2px solid var(--qs-primary) !important;
+  border-radius: var(--qs-radius-sm);
+  box-shadow: 0 2px 6px rgba(255, 153, 0, 0.3) !important;
+  cursor: pointer;
+  transition: background var(--qs-transition), color var(--qs-transition),
+    border-color var(--qs-transition), transform var(--qs-transition),
+    box-shadow var(--qs-transition);
+  vertical-align: middle;
+}
 
+.qs-box a.button:hover,
+.qs-box input.button:hover,
 .button.add_to_cart_button:hover,
 .button.checkout-button:hover,
 .woocommerce .button:hover,
 .woocommerce button:hover {
-	background: transparent none repeat scroll 0 0 !important;
-	border: 2px solid #ff9900 !important;
-	color: #ff9900 !important;
-
+  background: transparent !important;
+  color: var(--qs-primary) !important;
+  border-color: var(--qs-primary) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(255, 153, 0, 0.35) !important;
 }
+
+.qs-box a.button:active,
+.button.add_to_cart_button:active,
+.woocommerce .button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(255, 153, 0, 0.25) !important;
+}
+
+/* Disabled buy button (variation not yet selected) */
+.qs-box a.button.disabled,
+.button.add_to_cart_button.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none !important;
+}
+
+/* ---------- "Added to Cart" Tick ---------- */
+.qs-box .added_to_cart {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin: 2px 0 0 6px;
+  background: transparent url("../images/tick.png") no-repeat center top / 26px auto;
+  overflow: hidden;
+  text-indent: 100%;
+  vertical-align: middle;
+  border-radius: 50%;
+}
+
+/* ---------- Box Heading (if present) ---------- */
+.qs-box .box-heading {
+  padding: 10px 16px;
+  font-family: var(--qs-font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--qs-text-inverse);
+  background: var(--qs-bg-header);
+  border-radius: var(--qs-radius) var(--qs-radius) 0 0;
+}
+
+/* ---------- Variation Selectors ---------- */
+.qs-content table tr.qs_var_product {
+  background: var(--qs-bg-subtle) !important;
+}
+
+.qs-content table .variations {
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.qs-content table .variations td {
+  padding: 6px 10px;
+  border: none;
+  text-align: left;
+  font-size: 13px;
+}
+
+.qs-content table .variations td.label {
+  width: 120px;
+  font-weight: 600;
+  color: var(--qs-text-muted);
+}
+
+.qs-content table .variations select {
+  min-width: 180px;
+  height: 34px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--qs-text);
+  background: var(--qs-bg);
+  border: 1px solid var(--qs-border-strong);
+  border-radius: var(--qs-radius-sm);
+  transition: border-color var(--qs-transition), box-shadow var(--qs-transition);
+}
+
+.qs-content table .variations select:focus {
+  outline: none;
+  border-color: var(--qs-primary);
+  box-shadow: 0 0 0 3px var(--qs-primary-soft);
+}
+
+/* ---------- WooCommerce General Overrides ---------- */
 .woocommerce table,
 .woocommerce table th,
 .woocommerce .input-text,
-#add_payment_method #payment, 
-.woocommerce-cart #payment, 
-.woocommerce-checkout #payment{
-	background:transparent !important;
-}
-.woocommerce .input-text,
-#add_payment_method #payment, 
-.woocommerce-cart #payment, 
+#add_payment_method #payment,
+.woocommerce-cart #payment,
 .woocommerce-checkout #payment {
-	border: 1px solid #ccc;
+  background: transparent !important;
 }
 
-.wpqs-custom-field-cart{
-	margin-bottom: 1em;
-	width: 100%;
+.woocommerce .input-text,
+#add_payment_method #payment,
+.woocommerce-cart #payment,
+.woocommerce-checkout #payment {
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-radius-sm);
+}
+
+/* ---------- Hide Thumbnail Quantity on Archive / Related ---------- */
+.archive .thumbnail-quantity.quantity,
+.related.products .thumbnail-quantity.quantity {
+  display: none;
+}
+
+/* ---------- Custom Field ---------- */
+.wpqs-custom-field-cart {
+  margin-bottom: 1em;
+  width: 100%;
 }
 
 .single-product form.cart .wpqs-custom-field-cart input,
-.single-product form.cart .wpqs-custom-field-cart textarea{
-
-	width: 100%;
-
+.single-product form.cart .wpqs-custom-field-cart textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--qs-text);
+  background: var(--qs-bg);
+  border: 1px solid var(--qs-border-strong);
+  border-radius: var(--qs-radius-sm);
+  box-shadow: var(--qs-shadow-sm);
+  transition: border-color var(--qs-transition), box-shadow var(--qs-transition);
 }
 
+.single-product form.cart .wpqs-custom-field-cart input:focus,
+.single-product form.cart .wpqs-custom-field-cart textarea:focus {
+  outline: none;
+  border-color: var(--qs-primary);
+  box-shadow: 0 0 0 3px var(--qs-primary-soft);
+}
 
+/* ---------- Responsive ---------- */
+@media (max-width: 782px) {
+  .qs-content table thead {
+    display: none;
+  }
 
+  .qs-content table,
+  .qs-content table tbody,
+  .qs-content table tr,
+  .qs-content table td {
+    display: block;
+    width: 100%;
+  }
 
+  .qs-content table tr {
+    margin-bottom: 14px;
+    border: 1px solid var(--qs-border);
+    border-radius: var(--qs-radius);
+    overflow: hidden;
+  }
+
+  .qs-content table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--qs-border);
+  }
+
+  .qs-content table td:last-child {
+    border-bottom: none;
+  }
+
+  .qs-content table td::before {
+    content: attr(data-title);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--qs-text-muted);
+    margin-right: 12px;
+  }
+
+  .qs-content table td.qs-title,
+  .qs-content table td[data-key="item_title"] {
+    text-align: right;
+  }
+
+  .qs-content table td.qs-center {
+    justify-content: center;
+  }
+
+  .qs-content table td.qs-center::before {
+    display: none;
+  }
+
+  .wp-quick-img-thumbnail {
+    margin: 0 0 0 auto;
+  }
+
+  .qs-content .qs-buy {
+    width: 100%;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

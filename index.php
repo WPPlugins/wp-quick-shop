@@ -3,7 +3,12 @@
 	Plugin Name: WP Quick Shop
 	Plugin URI: http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop
 	Description: WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
-	Version: 1.3.3
+	Version: 1.5.0
+	Requires at least: 5.8
+	Tested up to: 7.1
+	Requires PHP: 7.4
+	WC requires at least: 6.0
+	WC tested up to: 11.5
 	Author: Fahad Mahmood 
 	Author URI: https://www.androidbubbles.com
 	Text Domain: wp-quick
@@ -15,6 +20,10 @@
 
 	
         
+	if ( ! defined( 'WPQS_VERSION' ) ) {
+		define( 'WPQS_VERSION', '1.5.0' );
+	}
+
 	require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
         
 
@@ -31,6 +40,13 @@
 	}	
 	include('inc/functions.php');
         
+	// 1.5.0: declare compatibility with WooCommerce High-Performance Order Storage (HPOS).
+	add_action( 'before_woocommerce_init', function() {
+		if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	} );
+
 	register_activation_hook(__FILE__, 'wpqs_start');
 
 	//KBD END WILL REMOVE .DAT FILES	

@@ -7,12 +7,12 @@
 
         function register_wpqs_bootstrap_style() {
 		
-			wp_enqueue_style( 'wpqs-common-style', plugins_url('css/common.css', dirname(__FILE__)), array(), true);
+			wp_enqueue_style( 'wpqs-common-style', plugins_url('css/common.css', dirname(__FILE__)), array(), WPQS_VERSION);
 			
 			wp_enqueue_script('wpqs-popper-scripts', plugins_url('js/popper.min.js', dirname(__FILE__)), array('jquery'));
 			wp_enqueue_script('wpqs-bootstrap-scripts', plugins_url('js/bootstrap.min.js', dirname(__FILE__)), array('jquery'));
 			
-			wp_enqueue_style( 'wpqs-bootstrap-style', plugins_url('css/bootstrap.min.css', dirname(__FILE__)), array(), true);
+			wp_enqueue_style( 'wpqs-bootstrap-style', plugins_url('css/bootstrap.min.css', dirname(__FILE__)), array(), WPQS_VERSION);
 		
 		}
 
@@ -23,9 +23,9 @@
         function register_wpqs_default_style() {
 			
 			
-			wp_enqueue_style( 'wpqs-common-style', plugins_url('css/common.css', dirname(__FILE__)), array(), true);
-			wp_enqueue_style( 'wpqs-front-style', plugins_url('css/front-style.css', dirname(__FILE__)), array(), true);
-			wp_enqueue_style( 'wpqs-mobile-style', plugins_url('css/mobile.css', dirname(__FILE__)), array(), true);
+			wp_enqueue_style('wpqs-common-style', plugins_url('css/common.css', dirname(__FILE__)), array(), filemtime(plugin_dir_path(dirname(__FILE__)) . 'css/common.css'));
+			wp_enqueue_style('wpqs-front-style', plugins_url('css/front-style.css', dirname(__FILE__)), array(), filemtime(plugin_dir_path(dirname(__FILE__)) . 'css/front-style.css'));
+			wp_enqueue_style('wpqs-mobile-style', plugins_url('css/mobile.css', dirname(__FILE__)), array(), filemtime(plugin_dir_path(dirname(__FILE__)) . 'css/mobile.css'));
 
 		}
 
@@ -39,7 +39,7 @@
 		
 			if(!empty($wpqs_styling_settings)){
 		
-				echo '<style>'.$wpqs_styling_settings['custom_style_text'].'</style>';
+				if(!empty($wpqs_styling_settings['custom_style_text'])){ echo '<style>'.wp_strip_all_tags($wpqs_styling_settings['custom_style_text']).'</style>'; }
 		
 			}
 		
@@ -133,10 +133,10 @@
     if(!function_exists('wpqs_unsanitized_settings_data')){
         function wpqs_unsanitized_settings_data(){
 
-            if(!empty($_REQUEST)){
+            if(!empty($_POST) && current_user_can('install_plugins')){
                 if (
-                    ! isset( $_REQUEST['wpqs_admin_settings'] )
-                    || ! wp_verify_nonce( $_POST['wpqs_admin_settings'], 'wpqs_admin' )
+                    ! isset( $_POST['wpqs_admin_settings'] )
+                    || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpqs_admin_settings'] ) ), 'wpqs_admin' )
                 ) {
 
 
@@ -145,9 +145,9 @@
 
                     global $wpqs_pro;
 
-                    if(isset($_REQUEST['wpqs_styling_settings']) && $wpqs_pro){
+                    if(isset($_POST['wpqs_styling_settings']) && $wpqs_pro){
 
-                        $wpqs_styling_settings = sanitize_wpqs_data($_REQUEST['wpqs_styling_settings']);
+                        $wpqs_styling_settings = sanitize_wpqs_data($_POST['wpqs_styling_settings']);
                         update_option('wpqs_styling_settings', $wpqs_styling_settings);
 
                     }
@@ -161,8 +161,9 @@
     if(!function_exists('wpqs_unset_custom_field_session')){
         function wpqs_unset_custom_field_session(){
 
-            if(isset($_SESSION['wpqs_custom_field_values'])){
-                unset($_SESSION['wpqs_custom_field_values']);
+            // 1.4.0: values live in the WooCommerce session (no PHP sessions, cache friendly).
+            if(function_exists('WC') && WC()->session){
+                WC()->session->set('wpqs_custom_field_values', null);
             }
         }
     }
@@ -174,12 +175,18 @@
         function wpqs_update_options(){
 
 
+            if ( ! current_user_can('install_plugins') ) {
+
+                wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'wp-quick' ), '', array( 'response' => 403 ) );
+
+            }
+
             if (
                 ! isset( $_POST['wpqs_update_options_field'] )
-                || ! wp_verify_nonce( $_POST['wpqs_update_options_field'], 'wpqs_update_options_action' )
+                || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpqs_update_options_field'] ) ), 'wpqs_update_options_action' )
             ) {
 
-                print_r(__('Sorry! Your nonce did not verified.', 'wp-quick'));
+                echo esc_html__('Sorry! Your nonce did not verified.', 'wp-quick');
 
             } else {
 

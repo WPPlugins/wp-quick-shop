@@ -57,7 +57,7 @@ $wpqs_enabled = wpqs_enabled();
     </div>
 
     <!--General Settings form-->
-    <form class="nav-tab-content wpqs-general-settings-form" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+    <form class="nav-tab-content wpqs-general-settings-form" action="<?php echo esc_url( isset($_SERVER['REQUEST_URI']) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ); ?>" method="post">
 
         <input type="hidden" name="wpqs_tn" value="<?php echo $tab_index ?>" />
 
@@ -164,7 +164,7 @@ height:150px;">
     </form>
 
     <!--Shortcodes form-->
-    <form class="nav-tab-content hide wpqs-sohortcode-form" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+    <form class="nav-tab-content hide wpqs-sohortcode-form" action="<?php echo esc_url( isset($_SERVER['REQUEST_URI']) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ); ?>" method="post" enctype="multipart/form-data">
         <input type="hidden" name="wpqs_tn" value="<?php echo $tab_index ?>" />
         <?php wp_nonce_field( 'wpqs_admin', 'wpqs_admin_settings' ); ?>
 
@@ -172,7 +172,7 @@ height:150px;">
 
         <div class="wpqs_notes"></div><br />
         <span class="h6 mt-4 mb-2 d-inline-block"><?php _e('Implementation with shortcode', 'wp-quick'); ?>:</span>
-        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label" columns-position="item_title,item_image,item_qty,item_price,buy_btn,field-name" meta-key="key|value or simply key to check for existence" sort-by="field-name" order-by="ASC|DESC" category-sort-by="comma separated product categories slug in order"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]</pre>
+        <pre>[WP-QUICKSHOP]<br /><br />[WP-QUICKSHOP type="woocommerce"]<br /><br /><?php if(in_array('acf', $wpqs_enabled)){ ?>[WP-QUICKSHOP type="woocommerce" acf="field-name|field-label" columns-position="item_title,item_image,item_qty,item_price,buy_btn,field-name" meta-key="key|value or simply key to check for existence" sort-by="field-name" order-by="ASC|DESC" category-sort-by="comma separated product categories slug in order"]<br /><br /><?php } ?>[WP-QUICKSHOP type="wp-e-commerce"]<br /><br />[WP-QUICKSHOP toolbar="yes" per-page="20" show-sku="yes" row-totals="yes" import="yes" ajax="yes"]</pre>
 
 
         <?php if(function_exists('wpqs_wc_cats')){ wpqs_wc_cats(); }else{ ?>
@@ -193,7 +193,7 @@ height:150px;">
 
 
     <!--Custom field form-->
-    <form class="nav-tab-content hide wpqs-custom-field-form" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+    <form class="nav-tab-content hide wpqs-custom-field-form" action="<?php echo esc_url( isset($_SERVER['REQUEST_URI']) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ); ?>" method="post" enctype="multipart/form-data">
     <input type="hidden" name="wpqs_tn" value="<?php echo $tab_index ?>" />
 
         <div class="row mt-3">
@@ -231,19 +231,19 @@ height:150px;">
         </li>
         <li class="wpqs-list-item">
             <label for="wpqs_custom_field_placeholder"><?php _e('Column Heading / Field Label', 'wp-quick'); ?>:</label>
-            <input type="text" name="wpqs_custom_field[label]" id="wpqs_custom_field_placeholder" value="<?php echo (isset($wpqs_custom_field['label'])?$wpqs_custom_field['label']:''); ?>"/>
+            <input type="text" name="wpqs_custom_field[label]" id="wpqs_custom_field_placeholder" value="<?php echo esc_attr(isset($wpqs_custom_field['label'])?$wpqs_custom_field['label']:''); ?>"/>
         </li>
         <li class="wpqs-list-item">
             <label for="wpqs_custom_field_placeholder"><?php _e('Field place holder', 'wp-quick'); ?>:</label>
-            <input type="text" name="wpqs_custom_field[placeholder]" id="wpqs_custom_field_placeholder" value="<?php echo (isset($wpqs_custom_field['placeholder'])?$wpqs_custom_field['placeholder']:''); ?>"/>
+            <input type="text" name="wpqs_custom_field[placeholder]" id="wpqs_custom_field_placeholder" value="<?php echo esc_attr(isset($wpqs_custom_field['placeholder'])?$wpqs_custom_field['placeholder']:''); ?>"/>
         </li>
         <li class="wpqs-list-item">
             <label for="wpqs_custom_field_title"><?php _e('Text to appear on hover/mouseover (Tooltip)', 'wp-quick'); ?>:</label>
-            <input type="text" name="wpqs_custom_field[title]" id="wpqs_custom_field_title" value="<?php echo (isset($wpqs_custom_field['title'])?$wpqs_custom_field['title']:''); ?>"/>
+            <input type="text" name="wpqs_custom_field[title]" id="wpqs_custom_field_title" value="<?php echo esc_attr(isset($wpqs_custom_field['title'])?$wpqs_custom_field['title']:''); ?>"/>
         </li>
         <li class="wpqs-list-item">
             <label for="wpqs_custom_field_type"><?php _e('Field max length', 'wp-quick'); ?>:</label>
-            <input type="number" name="wpqs_custom_field[max_length]" id="wpqs_custom_field_max_length" value="<?php echo (isset($wpqs_custom_field['max_length'])?$wpqs_custom_field['max_length']:''); ?>"/>
+            <input type="number" name="wpqs_custom_field[max_length]" id="wpqs_custom_field_max_length" value="<?php echo esc_attr(isset($wpqs_custom_field['max_length'])?$wpqs_custom_field['max_length']:''); ?>"/>
         </li>
 
     </ul>
@@ -255,7 +255,7 @@ height:150px;">
 </form>
 
     <!--Styling form-->
-    <form class="nav-tab-content hide wpqs-styling-form" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+    <form class="nav-tab-content hide wpqs-styling-form" action="<?php echo esc_url( isset($_SERVER['REQUEST_URI']) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ); ?>" method="post" enctype="multipart/form-data">
         <input type="hidden" name="wpqs_tn" value="<?php echo $tab_index ?>" />
         <?php wp_nonce_field( 'wpqs_admin', 'wpqs_admin_settings' ); ?>
 
@@ -435,7 +435,7 @@ height:150px;">
 
 
     <!--Compatibilities form-->
-    <form class="nav-tab-content hide wpqs-compatibilities-form" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" enctype="multipart/form-data">
+    <form class="nav-tab-content hide wpqs-compatibilities-form" action="<?php echo esc_url( isset($_SERVER['REQUEST_URI']) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ); ?>" method="post" enctype="multipart/form-data">
         <input type="hidden" name="wpqs_tn" value="<?php echo $tab_index ?>" />
         <?php wp_nonce_field( 'wpqs_admin', 'wpqs_admin_settings' ); ?>
 

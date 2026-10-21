@@ -85,6 +85,16 @@
 		$sc_args['order-by'] = isset($sc_args['order-by'])?$sc_args['order-by']:'';
 		
 		$sc_args['category-sort-by'] = isset($sc_args['category-sort-by'])?$sc_args['category-sort-by']:'';
+
+		// 1.4.0: optional per-row totals column (row-totals="yes") and AJAX switch (ajax="no" to disable)
+		$sc_args['row-totals'] = isset($sc_args['row-totals'])?strtolower($sc_args['row-totals']):'no';
+		$sc_args['ajax'] = isset($sc_args['ajax'])?strtolower($sc_args['ajax']):'yes';
+
+		// 1.5.0: toolbar (search/filters/sorting), client side pagination, SKU column, paste/CSV import
+		$sc_args['toolbar'] = isset($sc_args['toolbar'])?strtolower($sc_args['toolbar']):'no';
+		$sc_args['per-page'] = isset($sc_args['per-page'])?absint($sc_args['per-page']):0;
+		$sc_args['show-sku'] = isset($sc_args['show-sku'])?strtolower($sc_args['show-sku']):'no';
+		$sc_args['import'] = isset($sc_args['import'])?strtolower($sc_args['import']):'no';
 		
 		
 
@@ -124,7 +134,7 @@
 				$meta_keys = explode(',', $sc_args['meta_key']);	
 			}
 			
-			if($sc_args['columns-position']){
+			if(!empty($sc_args['columns-position'])){
 				$fields_positions = explode(',', $sc_args['columns-position']);	
 			}			
 			//pree($meta_keys);	
@@ -154,9 +164,9 @@
 	
 		
 	function wpqs_woo_in_cart($product_id) {
-		global $woocommerce;
-	 
-		foreach($woocommerce->cart->get_cart() as $key => $val ) {
+		if(!function_exists('WC') || !WC()->cart){ return false; }
+
+		foreach(WC()->cart->get_cart() as $key => $val ) {
 			$_product = $val['data'];
 	 		//pree($_product->get_id());exit;
 			if($product_id == $_product->get_id() ) {
@@ -168,89 +178,69 @@
 	}	
 	
 	function wpqs_init(){
-		if(!empty($_POST)){
-			if ( 
-				! isset( $_POST['qs_bulk_field'] ) 
-				|| ! wp_verify_nonce( $_POST['qs_bulk_field'], 'qs_bulk' ) 
-			) {
-			
-			   
-			
+		if(!empty($_POST) && isset($_POST['qs_bulk_field'])){
+			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['qs_bulk_field'] ) ), 'qs_bulk' ) ) {
+
+				// 1.4.0: tell the shopper instead of failing silently.
+				if(function_exists('wc_add_notice')){
+					wc_add_notice(__('Your session has expired. Please reload the page and try again.', 'wp-quick'), 'error');
+				}
+
 			} else {
-				
-				if(!empty($_POST['prod'])){
-					$prod = isset( $_POST['prod'] ) ? (array) $_POST['prod'] : array();
-					$prod = array_map( 'esc_attr', $prod );
-					$wpqs_enabled = wpqs_enabled();
-					foreach($prod as $product_id=>$qty){
-						if($qty>0){						
-							
-							if(in_array('woocommerce', $wpqs_enabled)){
-								global $woocommerce;
+
+				$wpqs_enabled = wpqs_enabled();
+
+				if(!empty($_POST['prod']) && is_array($_POST['prod'])){
+					foreach($_POST['prod'] as $product_id=>$qty){
+						$product_id = absint($product_id);
+						$qty = absint($qty);
+						if($product_id && $qty>0){
+
+							if(in_array('woocommerce', $wpqs_enabled) && function_exists('WC') && WC()->cart){
 								if(wpqs_woo_in_cart($product_id)){
-									$cart = WC()->instance()->cart;
+									$cart = WC()->cart;
 									$cart_id = $cart->generate_cart_id($product_id);
-									//wpqs_pree($cart_id);exit;
- 									$cart_item_id   = $cart->find_product_in_cart($cart_id);
-  									$cart->set_quantity($cart_item_id, $qty);
+									$cart_item_id   = $cart->find_product_in_cart($cart_id);
+									if($cart_item_id){
+										$cart->set_quantity($cart_item_id, $qty);
+									}
 								}else{
-									$woocommerce->cart->add_to_cart($product_id, $qty);
+									WC()->cart->add_to_cart($product_id, $qty);
 								}
-								
+
 							}
 							if(in_array('wp-e-commerce', $wpqs_enabled)){
 								global $wpsc_cart;
-								$parameters['quantity'] = (int) $qty;
-								$wpsc_cart->set_item( $product_id, $parameters, true );								
-								
+								$parameters = array('quantity' => (int) $qty);
+								$wpsc_cart->set_item( $product_id, $parameters, true );
+
 							}
-							
+
 						}
 					}
 				}
 
-				if(isset($_POST['var']) && !empty($_POST['var'])){
+				if(!empty($_POST['var']) && is_array($_POST['var']) && in_array('woocommerce', wpqs_enabled()) && function_exists('WC') && WC()->cart){
 
+					$wpqs_variable_array = sanitize_wpqs_data($_POST['var']);
 
+					foreach ($wpqs_variable_array as $product_id => $single_variable){
 
-                    $wpqs_enabled = wpqs_enabled();
-                    $wpqs_variable_array = isset($_POST['var']) ? sanitize_wpqs_data($_POST['var']) : array();
+						$product_id = absint($product_id);
+						$variation_id = isset($single_variable['variation_id']) ? absint($single_variable['variation_id']) : 0;
+						$quantity = isset($single_variable['quantity']) ? absint($single_variable['quantity']) : 0;
+						$variations = isset($single_variable['variations']) ? (array)$single_variable['variations'] : array();
 
+						if(!$product_id || $variation_id == 0 || $quantity == 0) continue;
+						WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variations );
 
+					}
 
-
-
-                    if(in_array('woocommerce', $wpqs_enabled)){
-
-                        if(!empty($wpqs_variable_array)){
-
-                            foreach ($wpqs_variable_array as $product_id => $single_variable){
-
-
-
-
-                                $variation_id = isset($single_variable['variation_id']) ? $single_variable['variation_id'] : 0;
-                                $quantity = isset($single_variable['quantity']) ? $single_variable['quantity'] : 0;
-                                $variations = isset($single_variable['variations']) ? (array)$single_variable['variations'] : array();
-
-
-
-                                if(!$product_id || $variation_id == 0 || $quantity == 0) continue;
-                                WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variations );
-
-                            }
-
-                        }
-
-                    }
-
-                }
-			   // process form data
-			   //pree($_POST);exit;
-			}			
+				}
+			}
 		}
 	}
-			
+
 	function wpqs_plugin_links($links) { 
 		global $wpqs_premium_link, $wpqs_pro;
 		
@@ -303,7 +293,7 @@
 		if(!empty($_REQUEST)){
 			if ( 
 				! isset( $_REQUEST['wpqs_admin_settings'] ) 
-				|| ! wp_verify_nonce( $_POST['wpqs_admin_settings'], 'wpqs_admin' ) 
+				|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( isset($_POST['wpqs_admin_settings']) ? $_POST['wpqs_admin_settings'] : '' ) ), 'wpqs_admin' ) 
 			) {
 			
 			   
@@ -368,7 +358,8 @@
 			'wpqs-scripts',
 			plugins_url('js/common.js', dirname(__FILE__)),
 			array('jquery'),
-			date('Ymdhi')
+			WPQS_VERSION,
+			true
 		);
 
         wp_enqueue_script( 'underscore' );
@@ -378,7 +369,35 @@
             'this_url' => admin_url( 'options-general.php?page=wp_quickshop' ),
             'nonce' => wp_create_nonce('wpqs_update_options_action'),
             'ajax_url' => admin_url( 'admin-ajax.php' ),
-            'cart_url' => wc_get_cart_url(),
+            'cart_url' => function_exists('wc_get_cart_url') ? wc_get_cart_url() : '',
+            'i18n' => array(
+                'added' => __('Cart updated', 'wp-quick'),
+                'options' => __('Options', 'wp-quick'),
+                'out_of_stock' => __('Out of stock', 'wp-quick'),
+                'all_categories' => __('All categories', 'wp-quick'),
+                'no_results' => __('No products match your filters.', 'wp-quick'),
+                'page' => __('Page', 'wp-quick'),
+                'of' => __('of', 'wp-quick'),
+                'prev' => __('Previous', 'wp-quick'),
+                'next' => __('Next', 'wp-quick'),
+                'import_filled' => __('Filled %d row(s).', 'wp-quick'),
+                'import_missing' => __('Not found:', 'wp-quick'),
+                'import_options' => __('Choose the remaining options for:', 'wp-quick'),
+                'import_empty' => __('Nothing to import. Paste lines like: SKU, quantity', 'wp-quick'),
+                'view_cart' => __('View cart', 'wp-quick'),
+                'nothing' => __('Please enter a quantity for at least one item.', 'wp-quick'),
+                'choose_options' => __('Please choose all options for', 'wp-quick'),
+                'error' => __('Something went wrong. Please try again.', 'wp-quick'),
+                'order_total' => __('Order total', 'wp-quick'),
+                'items' => __('items', 'wp-quick'),
+            ),
+            'currency' => array(
+                'symbol' => function_exists('get_woocommerce_currency_symbol') ? html_entity_decode(get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8') : '',
+                'decimals' => function_exists('wc_get_price_decimals') ? wc_get_price_decimals() : 2,
+                'decimal_sep' => function_exists('wc_get_price_decimal_separator') ? wc_get_price_decimal_separator() : '.',
+                'thousand_sep' => function_exists('wc_get_price_thousand_separator') ? wc_get_price_thousand_separator() : ',',
+                'format' => function_exists('get_woocommerce_price_format') ? get_woocommerce_price_format() : '%1$s%2$s',
+            ),
             'qs_ajax_nonce' => wp_create_nonce('qs_ajax_nonce_action'),
          );
 
@@ -407,7 +426,12 @@
 
         }
 
-		wp_register_style('wpqs-admin', plugins_url('css/admin-style.css', dirname(__FILE__)), array(), date('Ymdh'));
+		wp_register_style(
+			'wpqs-admin',
+			plugins_url('css/admin-style.css', dirname(__FILE__)),
+			array(),
+			filemtime(plugin_dir_path(dirname(__FILE__)) . 'css/admin-style.css')
+		);
 		wp_enqueue_style( 'wpqs-admin' );
 		
 	}
@@ -459,7 +483,7 @@
         if(!empty($_POST)){
             if (
                 ! isset( $_POST['qs_ajax_nonce_field'] )
-                || ! wp_verify_nonce( $_POST['qs_ajax_nonce_field'], 'qs_ajax_nonce_action' )
+                || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['qs_ajax_nonce_field'] ) ), 'qs_ajax_nonce_action' )
             ) {
 
                 echo 'false';
@@ -470,7 +494,9 @@
                 $product_id      = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
                 $quantity          = empty( $_POST['quantity'] ) ? 1 : wc_stock_amount( $_POST['quantity'] );
                 $variation_id      = isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : 0;
-                $variations         = ! empty( $_POST['variation'] ) ? (array) $_POST['variation'] : array();
+                $variations         = ! empty( $_POST['variation'] ) ? array_map( 'wc_clean', wp_unslash( (array) $_POST['variation'] ) ) : array();
+
+                if(!function_exists('WC') || !WC()->cart){ echo 'false'; wp_die(); }
 
                 if(!$product_id || $variation_id == 0 || $quantity == 0){ echo "false"; wp_die();}
 
@@ -491,4 +517,87 @@
 
 
         die();
+    }
+
+
+    /**
+     * 1.4.0: add every row of the quick-shop table to the cart in one AJAX call.
+     * Expects: items[] = { product_id, quantity, variation_id, variation{} }
+     */
+    add_action('wp_ajax_nopriv_wpqs_bulk_add_to_cart', 'wpqs_bulk_add_to_cart');
+    add_action('wp_ajax_wpqs_bulk_add_to_cart', 'wpqs_bulk_add_to_cart');
+
+    function wpqs_bulk_add_to_cart(){
+
+        if ( ! isset( $_POST['qs_ajax_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['qs_ajax_nonce_field'] ) ), 'qs_ajax_nonce_action' ) ) {
+            wp_send_json_error( array( 'message' => __('Your session has expired. Please reload the page and try again.', 'wp-quick') ), 403 );
+        }
+
+        if ( ! function_exists('WC') || ! WC()->cart ) {
+            wp_send_json_error( array( 'message' => __('WooCommerce is not ready yet.', 'wp-quick') ) );
+        }
+
+        $items = ( isset($_POST['items']) && is_array($_POST['items']) ) ? wp_unslash($_POST['items']) : array();
+        $items = array_slice($items, 0, 500); // sanity limit
+
+        $added = 0;
+        $errors = array();
+
+        foreach($items as $item){
+
+            if(!is_array($item)){ continue; }
+
+            $product_id   = isset($item['product_id']) ? absint($item['product_id']) : 0;
+            $quantity     = isset($item['quantity']) ? wc_stock_amount($item['quantity']) : 0;
+            $variation_id = isset($item['variation_id']) ? absint($item['variation_id']) : 0;
+            $variation    = ( isset($item['variation']) && is_array($item['variation']) ) ? array_map('wc_clean', $item['variation']) : array();
+
+            if(!$product_id || $quantity <= 0){ continue; }
+
+            $product = wc_get_product($product_id);
+            if(!$product || 'publish' !== get_post_status($product_id)){ continue; }
+
+            // Never trust a client supplied variation that does not belong to this product.
+            if($variation_id && wp_get_post_parent_id($variation_id) !== $product_id){ continue; }
+
+            wc_clear_notices();
+
+            // The table shows what is already in the cart, so a quantity here is the wanted
+            // quantity: update the existing line, otherwise add a new one.
+            $cart_id  = WC()->cart->generate_cart_id($product_id, $variation_id, $variation);
+            $existing = WC()->cart->find_product_in_cart($cart_id);
+            $key = false;
+
+            if($existing){
+                $line_product = $variation_id ? wc_get_product($variation_id) : $product;
+                if($line_product && $line_product->is_in_stock() && $line_product->has_enough_stock($quantity)){
+                    $key = WC()->cart->set_quantity($existing, $quantity);
+                }else{
+                    wc_add_notice( sprintf( __('Sorry, we do not have enough "%s" in stock.', 'wp-quick'), $product->get_name() ), 'error' );
+                }
+            }else{
+                $key = WC()->cart->add_to_cart($product_id, $quantity, $variation_id, $variation);
+            }
+
+            if($key){
+                $added++;
+            }else{
+                $notices = wc_get_notices('error');
+                $msg = '';
+                if(!empty($notices)){
+                    $first = reset($notices);
+                    $msg = is_array($first) && isset($first['notice']) ? $first['notice'] : (string)$first;
+                }
+                $errors[] = wp_strip_all_tags( $msg ? $msg : sprintf( __('Could not add "%s".', 'wp-quick'), $product->get_name() ) );
+            }
+        }
+        wc_clear_notices();
+
+        wp_send_json_success( array(
+            'added'      => $added,
+            'errors'     => $errors,
+            'cart_count' => WC()->cart->get_cart_contents_count(),
+            'cart_total' => wp_strip_all_tags( WC()->cart->get_cart_total() ),
+            'cart_url'   => wc_get_cart_url(),
+        ) );
     }
