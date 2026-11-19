@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 11.5
@@ -79,6 +79,9 @@ Method-B:
 [Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.5.1 =
+* Updated for compatibility with the latest WordPress release (7.1).
+* Maintenance release.
 = 1.5.0 =
 * New: toolbar with search (name or SKU), category filter and "in stock only" toggle: [WP-QUICKSHOP toolbar="yes"].
 * New: sortable column headers (item, price, SKU, stock) when the toolbar is on; sorting keeps products inside their category.
@@ -142,6 +145,8 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.5.1 =
+Maintenance update for the latest WordPress release (7.1). Safe to update.
 = 1.3.2 =
 Fix: This plugin has been closed as of October 30, 2024 and is not available for download. This closure is temporary, pending a full review.
 = 1.3.1 =
