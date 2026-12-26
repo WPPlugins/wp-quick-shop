@@ -1,15 +1,15 @@
 === WP Quick Shop ===
 Contributors: fahadmahmood
-Tags: woocommerce, wp-e-commerce, shopping, cart, quickshop, quick, shop, bulk, bulk products, bulk orders
+Tags: woocommerce, bulk-orders, quick-order, shopping-cart, wp-e-commerce
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 1.5.1
+Tested up to: 7.2
+Stable tag: 1.5.2
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 11.5
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-WP Quick Shop is a great plugin to order multiple products together without searching and spending time on pagination.
+Order many WooCommerce products at once from one shop page, with quantities, stock status and a single add-to-cart step.
 
 == Description ==
 
@@ -79,6 +79,10 @@ Method-B:
 [Quick Start]: <http://androidbubble.com/blog/wordpress/plugins/wp-quick-shop>
 
 == Changelog ==
+= 1.5.2 =
+* Improved the short description wording and reduced the tags to five relevant ones.
+* Tested up to WordPress 7.2.
+* Version bump to 1.5.2. No functional code changes.
 = 1.5.1 =
 * Updated for compatibility with the latest WordPress release (7.1).
 * Maintenance release.
@@ -145,6 +149,8 @@ Method-B:
 * Shortcode enhancements.
 
 == Upgrade Notice ==
+= 1.5.2 =
+Recommended update with clearer listing text and tested compatibility with WordPress 7.2. No functional changes, so it is safe to update.
 = 1.5.1 =
 Maintenance update for the latest WordPress release (7.1). Safe to update.
 = 1.3.2 =
